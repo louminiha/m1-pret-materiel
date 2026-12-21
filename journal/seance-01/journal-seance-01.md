@@ -8,7 +8,7 @@
 | **Durée réelle** | 2h |
 | **Dépôt public** | https://github.com/louminiha/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
-| **Dernier commit** |`Fix duration entry and improve clarity in journal-seance-01.md; update test description for better understanding`|
+| **Dernier commit** |`Modify image name in captures for formulaire and liste in journal/seance-01`|
 
 ---
 

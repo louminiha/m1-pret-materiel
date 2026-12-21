@@ -21,7 +21,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | Structure d'une page HTML | ☐ | ☐ | ☒ | ☐ |
 | Formulaire HTML | ☐ | ☐ | ☒ | ☐ |
 | CSS (sélecteurs, boîte, priorité) | ☐ | ☒ | ☐ | ☐ |
-| Grille Bootstrap | ☐ | ☐ | ☒ | ☐ |
+| Grille Bootstrap | ☐ | ☒ | ☐ | ☐ |
 | Tests responsive | ☐ | ☐ | ☒ | ☐ |
 
 ---
@@ -32,12 +32,12 @@ Une ligne par étape, remplie pendant le travail.
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| 10:15 | 1 | Squelette `liste.html` complété (8 trous), 4 équipements saisis, validateur W3C passé | 2 erreurs au validateur : `<th>` hors `<tr>` et `lang` manquant | Relu le message d'erreur ligne par ligne, corrigé en 5 min |
+| 14:15 | 1 | Squelette `liste.html` complété (8 trous), 4 équipements saisis, validateur W3C passé | 1 erreur au validateur : le `button` est directement dans le `ul` | Relu le message d'erreur ligne par ligne, corrigé en 5 min |
 | 14:30 | 2 | Formulaire formulaire.html complété, champs obligatoires et types (email, date) définis. Tests de validation native effectués (champ vide, e-mail incorrect), association des labels vérifiée | Confusion sur le fonctionnement de la validation native et le format d'un e-mail valide | Testé avec une adresse e-mail invalide puis valide ; constaté les messages d'erreur automatiques du navigateur et le focus au clic sur un label |
-| | 3 | Intégration de Bootstrap 5.3. Mise en forme de la navigation, du tableau et du formulaire. Ajout des styles Bootstrap pour les champs, les boutons et le pied de page. Disposition des deux champs de dates côte à côte à partir de `md` | Difficulté à identifier les classes Bootstrap adaptées aux différents éléments et à comprendre le fonctionnement de la grille | Consulté la documentation Bootstrap 5.3 et utilisé les classes `row`, `col-12`, `col-md-6`, `form-control`, `btn`, `btn-primary`, `text-center` et `text-muted` |
-| | 4 | Tests des pages avec les outils de développement du navigateur à 360 px, 768 px et 1280 px. Vérification de la navigation et du tableau sur les différentes largeurs | Débordement horizontal éventuel du tableau sur mobile | Utilisé la classe `table-responsive` pour permettre le défilement horizontal du tableau sur les petits écrans |
-| | 5 | Création de `detail.html` à partir de la maquette. Présentation de la référence, de la désignation, de l'état et de l'emplacement de l'équipement. Ajout du bouton « Emprunter » et de l'historique des prêts | Difficulté à organiser les informations de la page détail tout en conservant une présentation cohérente avec les autres pages | Utilisé les composants Bootstrap pour structurer les informations et repris la navigation commune aux différentes pages |
-| | 6 | | | |
+| 14:45 | 3 | Intégration de Bootstrap 5.3. Mise en forme de la navigation, du tableau et du formulaire. Ajout des styles Bootstrap pour les champs, les boutons et le pied de page. Disposition des deux champs de dates côte à côte à partir de `md` | Difficulté à identifier les classes Bootstrap adaptées aux différents éléments et à comprendre le fonctionnement de la grille | Consulté la documentation Bootstrap 5.3 et utilisé les classes `row`, `col-12`, `col-md-6`, `form-control`, `btn`, `btn-primary`, `text-center` et `text-muted` |
+| 15:05 | 4 | Tests des pages avec les outils de développement du navigateur à 360 px, 768 px et 1280 px. Vérification de la navigation et du tableau sur les différentes largeurs | Débordement horizontal éventuel du tableau sur mobile | Utilisé la classe `table-responsive` pour permettre le défilement horizontal du tableau sur les petits écrans |
+| 15:10 | 5 | Création de `detail.html` à partir de la maquette. Présentation de la référence, de la désignation, de l'état et de l'emplacement de l'équipement. Ajout du bouton « Emprunter » et de l'historique des prêts | Difficulté à organiser les informations de la page détail tout en conservant une présentation cohérente avec les autres pages | Utilisé les composants Bootstrap pour structurer les informations et repris la navigation commune aux différentes pages |
+| 15:30 | 6 | Implémentation du thème sombre avec JavaScript et Bootstrap. Ajout du bouton de bascule, modification de l'attribut data-bs-theme de la balise <html> et changement du libellé du bouton selon le thème actif | Difficulté à comprendre comment modifier dynamiquement le thème Bootstrap et synchroniser le texte du bouton avec le thème sélectionné | Utilisé getAttribute() pour récupérer le thème actuel, setAttribute() pour le modifier et une condition ternaire pour adapter le texte du bouton |
 
 ### Questions posées par le TP
 
@@ -202,18 +202,18 @@ organiser et présenter clairement les informations d'un équipement et son hist
 - **Une notion maintenant claire** : L'utilisation de la grille Bootstrap (`container`, `row`, `col-md-6`) pour organiser les éléments et adapter leur disposition selon la taille de l'écran.
 - **Une notion encore floue** : Le fonctionnement de Flexbox, notamment la différence entre `justify-content` et `align-items`.
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) : 20 %.
+- **Part du travail assistée par l'IA** (estimation en %) : 25 %.
 - **Question à poser en début de séance 2** : Comment PHP fonctionne-t-il et comment peut-on l'utiliser pour traiter les données d'un formulaire HTML ?
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Structure d'une page HTML | ☐ | ☐ | ☐ | ☐ |
-| Formulaire HTML | ☐ | ☐ | ☐ | ☐ |
-| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ☐ |
-| Grille Bootstrap | ☐ | ☐ | ☐ | ☐ |
-| Tests responsive | ☐ | ☐ | ☐ | ☐ |
+| Structure d'une page HTML | ☐ | ☐ | ☐ | ☒ |
+| Formulaire HTML | ☐ | ☐ | ☐ | ☒ |
+| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☒ | ☐ |
+| Grille Bootstrap | ☐ | ☐ | ☒ | ☐ |
+| Tests responsive | ☐ | ☐ | ☐ | ☒ |
 
 ---
 

@@ -32,8 +32,8 @@ Une ligne par étape, remplie pendant le travail.
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| 14:15 | 1 | Squelette `liste.html` complété (8 trous), 4 équipements saisis, validateur W3C passé | 2 erreurs au validateur : `<th>` hors `<tr>` et `lang` manquant | Relu le message d'erreur ligne par ligne, corrigé en 5 min |
-| | 2 | | | |
+| 10:15 | 1 | Squelette `liste.html` complété (8 trous), 4 équipements saisis, validateur W3C passé | 2 erreurs au validateur : `<th>` hors `<tr>` et `lang` manquant | Relu le message d'erreur ligne par ligne, corrigé en 5 min |
+| 14:30 | 2 | Formulaire formulaire.html complété, champs obligatoires et types (email, date) définis. Tests de validation native effectués (champ vide, e-mail incorrect), association des labels vérifiée | Confusion sur le fonctionnement de la validation native et le format d'un e-mail valide | Testé avec une adresse e-mail invalide puis valide ; constaté les messages d'erreur automatiques du navigateur et le focus au clic sur un label |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |

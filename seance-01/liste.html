@@ -48,10 +48,10 @@
     </header>
     <main class="container mt-4">
 
-        <div>
-            <h2>Équipements</h2>
-            <table>
-                <thead>
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+
+                <thead class="table-dark">
                     <tr>
                         <th>Référence</th>
                         <th>Désignation</th>
@@ -59,26 +59,41 @@
                         <th>Action</th>
                     </tr>
                 </thead>
+
                 <tbody>
                     <tr>
                         <td>VP-001</td>
                         <td>Vidéoprojecteur</td>
-                        <td>Disponible</td>
-                        <td><a href="details.html">Voir</a></td>
+                        <td>
+                            <span class="badge bg-success">Disponible</span>
+                        </td>
+                        <td><a href="details.html" class="btn btn-outline-primary btn-sm">
+                                Voir
+                            </a></td>
                     </tr>
-                    <!-- à ajouter : 3 autres équipements -->
+
                     <tr>
-                        <td>VP-002</td>
+                        <td>PC-001</td>
                         <td>Ordinateur portable</td>
-                        <td>Disponible</td>
-                        <td><a href="details.html">Voir</a></td>
+                        <td>
+                            <span class="badge bg-warning text-dark">En prêt</span>
+                        </td>
+                        <td><a href="details.html" class="btn btn-outline-primary btn-sm">
+                                Voir
+                            </a></td>
                     </tr>
+
                     <tr>
-                        <td>VP-003</td>
+                        <td>TB-001</td>
                         <td>Tablette</td>
-                        <td>En panne</td>
-                        <td><a href="details.html">Voir</a></td>
+                        <td>
+                            <span class="badge bg-danger">En panne</span>
+                        </td>
+                        <td><a href="details.html" class="btn btn-outline-primary btn-sm">
+                                Voir
+                            </a></td>
                     </tr>
+
                 </tbody>
             </table>
         </div>

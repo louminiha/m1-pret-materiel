@@ -63,17 +63,17 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
-- **Réponse rejetée ou modifiée**, avec la raison :
-- **Vérification effectuée** (documentation, test dans le navigateur, validateur) :
-- **Apprentissage** (une phrase, avec vos mots) :
+- **Partie / niveau** : Partie 3 – Navbar responsive avec Bootstrap.
+- **Essai seul avant le prompt** (durée, résultat) : 15 minutes. Création de la structure de navigation avec les liens et le bouton hamburger. Difficulté à comprendre pourquoi le menu ne se repliait pas correctement.
+- **Prompt envoyé** :« À quoi sert navbar-expand-lg ? »
+- **Réponse retenue** (résumé) : Explication du comportement responsive : menu horizontal sur grand écran et repliable sur petit écran.
+- **Réponse rejetée ou modifiée**, avec la raison : Aucune réponse rejetée. Conservation de ma propre structure HTML et ajout des classes Bootstrap nécessaires.
+- **Vérification effectuée** (documentation, test dans le navigateur, validateur) :Test du menu en réduisant la largeur du navigateur et vérification du bouton hamburger.
+- **Apprentissage** (une phrase, avec vos mots) :J'ai compris que navbar-expand-lg définit le seuil à partir duquel les liens de navigation sont affichés horizontalement.
 
 ### Échange n° 2
 
-- **Partie / niveau** :
+- **Partie / niveau** : 
 - **Essai seul avant le prompt** :
 - **Prompt envoyé** :
 - **Réponse retenue** :

@@ -73,13 +73,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** : 
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
-- **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
-- **Apprentissage** :
+- **Partie / niveau** : Partie 4 – Tester le responsive / Niveau 2 (semi-guidé).
+- **Essai seul avant le prompt** : J'ai testé mes pages avec les outils de développement du navigateur en utilisant les différentes largeurs d'écran (360 px, 768 px et 1280 px). J'ai constaté que le tableau pouvait dépasser la largeur de l'écran sur mobile et rendre la navigation moins confortable.
+- **Prompt envoyé** : « Comment corriger le débordement horizontal de mon tableau sur un écran mobile avec Bootstrap 5.3, sans modifier son affichage sur les écrans plus larges ?
+- **Réponse retenue** : : Utiliser la classe table-responsive de Bootstrap sur un conteneur entourant le tableau.
+- **Réponse rejetée ou modifiée** : Je n'ai pas retenu la proposition consistant à réduire la taille du texte et des colonnes pour faire tenir tout le tableau sur mobile, car cela pouvait nuire à la lisibilité des informations.
+- **Vérification effectuée** :J'ai testé le tableau à 360 px, 768 px et 1280 px avec les outils de développement du navigateur. J'ai vérifié que le défilement horizontal apparaissait lorsque nécessaire et que le tableau restait normalement affiché sur les écrans plus larges.
+- **Apprentissage** : J'ai appris que Bootstrap propose des classes utilitaires permettant d'adapter les composants aux petits écrans sans devoir écrire du CSS personnalisé. La classe table-responsive permet notamment de conserver la structure et la lisibilité d'un tableau sur mobile.
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 

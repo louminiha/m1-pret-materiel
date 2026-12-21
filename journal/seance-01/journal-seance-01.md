@@ -8,7 +8,7 @@
 | **Durée réelle** | |
 | **Dépôt public** | https://github.com/louminiha/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
-| **Dernier commit** |`Update journal for session 1: add detailed actions and explanations, fill in the blanks in liste.html`|
+| **Dernier commit** |`Refactor formulaire.html: restructure HTML for improved layout, add Bootstrap classes for styling, and enhance form accessibility.`|
 
 ---
 
@@ -81,6 +81,15 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée** :J'ai testé le tableau à 360 px, 768 px et 1280 px avec les outils de développement du navigateur. J'ai vérifié que le défilement horizontal apparaissait lorsque nécessaire et que le tableau restait normalement affiché sur les écrans plus larges.
 - **Apprentissage** : J'ai appris que Bootstrap propose des classes utilitaires permettant d'adapter les composants aux petits écrans sans devoir écrire du CSS personnalisé. La classe table-responsive permet notamment de conserver la structure et la lisibilité d'un tableau sur mobile.
 
+### Échange n° 3
+
+- **Partie / niveau** : Partie 4 – Tester le responsive / Niveau 2 (semi-guidé).
+- **Essai seul avant le prompt** : J'ai essayé de placer les champs « Date de sortie » et « Retour prévu » côte à côte en utilisant des `<div>` imbriquées avec la classe `mb-3`. Cependant, les deux champs restaient l'un en dessous de l'autre.
+- **Prompt envoyé** : « Comment placer les champs Date de sortie et Retour prévu côte à côte à partir de la largeur md avec Bootstrap 5.3, tout en les gardant l'un en dessous de l'autre sur mobile ? »
+- **Réponse retenue** : Utiliser le système de grille Bootstrap avec les classes `row`, `col-12` et `col-md-6` pour organiser les deux champs. Chaque champ occupe toute la largeur sur mobile et la moitié de la largeur à partir du breakpoint `md` (768 px).
+- **Réponse rejetée ou modifiée** : Je n'ai pas conservé la structure initiale avec des `<div>` imbriquées utilisant uniquement `mb-3`, car cette classe ajoute une marge inférieure sans gérer la disposition horizontale des éléments.
+- **Vérification effectuée** : J'ai vérifié le rendu avec les outils de développement du navigateur à 360 px, 768 px et 1280 px. Les champs s'affichent verticalement sur mobile et côte à côte à partir de 768 px.
+- **Apprentissage** : J'ai appris que le système de grille Bootstrap permet de contrôler la disposition des éléments selon la largeur de l'écran. La classe `col-12` permet d'occuper toute la largeur, tandis que `col-md-6` permet de partager la ligne en deux colonnes égales à partir du breakpoint `md`.
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---

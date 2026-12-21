@@ -69,21 +69,23 @@
                     <option value="VP-003">Tablette</option>
                 </select>
             </div>
-            <div class="mb-3">
-                <label for="date_sortie" class="form-label">Date de sortie</label>
-                <input type="date" class="form-control" id="date_sortie" name="date_sortie" required>
-            </div>
-            <div class="mb-3">
-                <label for="date_retour" class="form-label">Retour prévu</label>
-                <input type="date" class="form-control" id="date_retour" name="date_retour" required>
-            </div>
+            <div class="row">
+                <div class="col-12 col-md-6 mb-3">
+                    <label for="date_sortie" class="form-label">Date de sortie</label>
+                    <input type="date" class="form-control" id="date_sortie" name="date_sortie" required>
+                </div>
 
+                <div class="col-12 col-md-6 mb-3">
+                    <label for="date_retour" class="form-label">Retour prévu</label>
+                    <input type="date" class="form-control" id="date_retour" name="date_retour" required>
+                </div>
+            </div>
             <div class="mb-3">
                 <label for="remarques" class="form-label">Remarques</label>
                 <textarea id="remarques" name="remarques" class="form-control" rows="3"></textarea>
             </div>
 
-            <button type="submit">Enregistrer le prêt</button>
+            <button type="submit" class="btn btn-primary w-100">Enregistrer le prêt</button>
         </form>
     </main>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

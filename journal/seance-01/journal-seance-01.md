@@ -8,7 +8,7 @@
 | **Durée réelle** | |
 | **Dépôt public** | https://github.com/louminiha/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
-| **Dernier commit** |`Refactor formulaire.html: restructure HTML for improved layout, add Bootstrap classes for styling, and enhance form accessibility.`|
+| **Dernier commit** |`Refactor HTML structure in multiple files: add footers to index.html and formulaire.html, improve theme toggle button placement in liste.html, and update text for clarity`|
 
 ---
 

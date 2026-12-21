@@ -34,9 +34,9 @@ Une ligne par étape, remplie pendant le travail.
 |---|---|---|---|---|
 | 10:15 | 1 | Squelette `liste.html` complété (8 trous), 4 équipements saisis, validateur W3C passé | 2 erreurs au validateur : `<th>` hors `<tr>` et `lang` manquant | Relu le message d'erreur ligne par ligne, corrigé en 5 min |
 | 14:30 | 2 | Formulaire formulaire.html complété, champs obligatoires et types (email, date) définis. Tests de validation native effectués (champ vide, e-mail incorrect), association des labels vérifiée | Confusion sur le fonctionnement de la validation native et le format d'un e-mail valide | Testé avec une adresse e-mail invalide puis valide ; constaté les messages d'erreur automatiques du navigateur et le focus au clic sur un label |
-| | 3 | | | |
-| | 4 | | | |
-| | 5 | | | |
+| | 3 | Intégration de Bootstrap 5.3. Mise en forme de la navigation, du tableau et du formulaire. Ajout des styles Bootstrap pour les champs, les boutons et le pied de page. Disposition des deux champs de dates côte à côte à partir de `md` | Difficulté à identifier les classes Bootstrap adaptées aux différents éléments et à comprendre le fonctionnement de la grille | Consulté la documentation Bootstrap 5.3 et utilisé les classes `row`, `col-12`, `col-md-6`, `form-control`, `btn`, `btn-primary`, `text-center` et `text-muted` |
+| | 4 | Tests des pages avec les outils de développement du navigateur à 360 px, 768 px et 1280 px. Vérification de la navigation et du tableau sur les différentes largeurs | Débordement horizontal éventuel du tableau sur mobile | Utilisé la classe `table-responsive` pour permettre le défilement horizontal du tableau sur les petits écrans |
+| | 5 | Création de `detail.html` à partir de la maquette. Présentation de la référence, de la désignation, de l'état et de l'emplacement de l'équipement. Ajout du bouton « Emprunter » et de l'historique des prêts | Difficulté à organiser les informations de la page détail tout en conservant une présentation cohérente avec les autres pages | Utilisé les composants Bootstrap pour structurer les informations et repris la navigation commune aux différentes pages |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -53,7 +53,7 @@ tableau de ses éléments .
  
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
-> Réponse :
+> Réponse : Avec Bootstrap 5.3, si la navigation utilise la classe navbar-expand-lg, elle se replie en dessous de 992 px. La classe navbar-expand-lg commande ce seuil : le menu reste déployé à partir de 992 px et se replie en dessous.
 
 ---
 
@@ -92,6 +92,47 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Apprentissage** : J'ai appris que le système de grille Bootstrap permet de contrôler la disposition des éléments selon la largeur de l'écran. La classe `col-12` permet d'occuper toute la largeur, tandis que `col-md-6` permet de partager la ligne en deux colonnes égales à partir du breakpoint `md`.
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
+organiser et présenter clairement les informations d'un équipement et son historique.
+
+### Échange n° 4
+
+- **Partie / niveau** : Partie 5 – Niveau 2 (semi-guidé).
+- **Essai seul avant le prompt** : Je souhaitais ajouter une flèche orientée vers la gauche devant le texte « Retour à la liste », mais je ne savais pas comment afficher ce symbole en HTML.
+- **Prompt envoyé** : « Je souhaite afficher une flèche vers la gauche devant le texte "Retour à la liste". Comment puis-je faire cela en HTML ? »
+- **Réponse retenue** : Utiliser l'entité HTML `&larr;`, qui permet d'afficher le symbole ←.
+- **Réponse rejetée ou modifiée** : Aucune.
+- **Vérification effectuée** : Vérification de l'affichage de la flèche dans le navigateur.
+- **Apprentissage** : J'ai découvert les entités HTML et leur utilité pour afficher des caractères spéciaux.
+
+### Échange n° 5
+
+- **Partie / niveau** : Partie 5 – Niveau 2 (semi-guidé).
+- **Essai seul avant le prompt** : Je souhaitais afficher le titre de l'équipement à gauche et son badge de disponibilité à droite, sur la même ligne, mais je ne savais pas comment répartir les éléments.
+- **Prompt envoyé** : « Comment aligner deux éléments sur une même ligne en plaçant le premier à gauche et le second à droite avec Bootstrap ? »
+- **Réponse retenue** : Utiliser `d-flex` pour activer Flexbox, `justify-content-between` pour placer les éléments aux deux extrémités, `align-items-center` pour les aligner verticalement au centre, `flex-wrap` pour autoriser le retour à la ligne si l'espace manque et `gap-2` pour ajouter un espacement entre eux.
+- **Réponse rejetée ou modifiée** : Aucune.
+- **Vérification effectuée** : Vérification de l'alignement du titre et du badge dans le navigateur, notamment lorsque la largeur de l'écran diminue.
+- **Apprentissage** : J'ai appris à utiliser les classes utilitaires Flexbox de Bootstrap pour contrôler l'alignement, la répartition et l'espacement des éléments.
+
+### Échange n° 6
+
+- **Partie / niveau** : Partie 5 – Niveau 2 (semi-guidé).
+- **Essai seul avant le prompt** : Je souhaitais regrouper les informations d'un équipement dans un encadré bien présenté, avec un espace intérieur, mais je ne savais pas quel composant Bootstrap utiliser.
+- **Prompt envoyé** : « Comment présenter les informations d'un équipement dans un bloc encadré avec Bootstrap, avec un espace intérieur ? »
+- **Réponse retenue** : Utiliser `card` pour créer une carte Bootstrap et `card-body` pour organiser son contenu avec un espacement intérieur. La classe `mb-4` ajoute une marge en dessous de la carte.
+- **Réponse rejetée ou modifiée** : Aucune.
+- **Vérification effectuée** : Vérification de l'affichage de l'encadré et de son espacement dans le navigateur.
+- **Apprentissage** : J'ai découvert le composant `card` de Bootstrap, qui permet de regrouper visuellement des informations dans un bloc structuré.
+
+### Échange n° 7
+
+- **Partie / niveau** : Partie 6 · Niveau 3, défis - theme sombre .
+- **Essai seul avant le prompt** : Je souhaitais ajouter un thème sombre à la page, avec la possibilité de basculer entre le mode clair et le mode sombre, mais je ne savais pas quel element html modifié.
+- **Prompt envoyé** : « Comment ajouter un thème sombre avec `data-bs-theme="dark"` ? »
+- **Réponse retenue** : Utiliser l'attribut `data-bs-theme` de Bootstrap 5.3 sur la balise `<html>` et un bouton associé à un événement `click` en JavaScript pour alterner entre les thèmes `light` et `dark`. Le texte du bouton est également actualisé selon le thème actif.
+- **Réponse rejetée ou modifiée** : Aucune.
+- **Vérification effectuée** : Vérification du changement de thème et de l'actualisation du texte du bouton dans le navigateur.
+- **Apprentissage** : J'ai appris à utiliser `data-bs-theme` pour modifier globalement l'apparence d'une page Bootstrap et à manipuler les attributs HTML avec JavaScript grâce à `getAttribute()` et `setAttribute()`.
 ---
 
 ## 4. Erreurs et corrections

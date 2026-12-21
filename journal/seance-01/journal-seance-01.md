@@ -145,19 +145,25 @@ organiser et présenter clairement les informations d'un équipement et son hist
 
 ## 5. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
+- **Défi choisi** (A, B, C ou D) : A – Thème sombre.
 - **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-01/captures/`) :
-- **Limites constatées** :
+  1. Ajout de l'attribut `data-bs-theme="light"` dans la balise `<html>` pour définir le thème clair par défaut.
+  2. Ajout d'un bouton dans la barre de navigation pour permettre à l'utilisateur de changer de thème.
+  3. Création d'un script JavaScript utilisant un événement `click` pour détecter l'action de l'utilisateur.
+  4. Utilisation de `getAttribute()` et `setAttribute()` pour alterner entre les thèmes `light` et `dark`.
+  5. Modification du texte du bouton avec `textContent` pour indiquer le thème sélectionné.
+  6. Vérification du fonctionnement des deux modes dans le navigateur.
 
-Pour le défi C (Tailwind), complétez la comparaison :
+- **Résultat** (captures dans `journal/seance-01/captures/` avec light-theme.png et dark-theme.png )  : Ajout d'un bouton permettant de basculer entre le thème clair et le thème sombre. L'ensemble de la page s'adapte automatiquement au thème choisi grâce à Bootstrap 5.3.
+
+- **Limites constatées** : Le thème sélectionné n'est pas conservé après le rechargement de la page. À chaque nouvelle ouverture, le thème clair est réinitialisé. Une amélioration possible serait d'utiliser `localStorage` pour mémoriser le dernier thème choisi.
 
 | Critère | Bootstrap | Tailwind |
 |---|---|---|
-| Nombre de classes sur la page liste | | |
-| Lisibilité du HTML | | |
-| Rapidité pour obtenir un premier résultat | | |
-| Liberté de personnalisation | | |
+| Nombre de classes sur la page liste | Relativement faible grâce aux composants prédéfinis (`card`, `btn`, `table`, etc.). | Généralement plus élevé, car chaque élément utilise plusieurs classes utilitaires (`flex`, `p-4`, `rounded`, `bg-white`, etc.). |
+| Lisibilité du HTML | HTML relativement court et facile à lire grâce aux classes qui représentent des composants. | HTML parfois plus chargé, avec de nombreuses classes directement sur les éléments. |
+| Rapidité pour obtenir un premier résultat | Très rapide grâce aux composants prêts à l'emploi et aux styles prédéfinis. | Rapide également, mais nécessite de composer soi-même les éléments avec les classes utilitaires. |
+| Liberté de personnalisation | Bonne, mais certaines personnalisations nécessitent de surcharger les styles ou d'utiliser Sass. | Très grande, car les styles sont définis directement à partir des classes utilitaires. |
 
 ---
 
@@ -165,37 +171,39 @@ Pour le défi C (Tailwind), complétez la comparaison :
 
 **1. Quatre balises sémantiques de structure et leur rôle**
 
-> 
+- `<header>` : définit l'en-tête d'une page ou d'une section (logo, titre, etc.).
+- `<nav>` : définit une zone de navigation contenant des liens vers les différentes parties du site.
+- `<main>` : représente le contenu principal de la page.
+- `<footer>` : définit le pied de page ou d'une section (informations complémentaires, droits d'auteur, etc.).
 
 **2. Pourquoi associer `label` et champ avec `for` et `id` ?**
 
-> 
+> On associe `label` et le champ avec `for` et `id` pour lier le texte au champ, afin de faciliter le focus au clic.
 
 **3. Effet de `col-md-6` à 500 px, puis à 900 px**
 
-> 
+> À 500 px, le breakpoint `md` n'est pas atteint : la colonne occupe toute la largeur. À 900 px, elle occupe la moitié de la largeur (6 colonnes sur 12).
 
 **4. Différence entre `container` et `container-fluid`**
 
-> 
+> `container` utilise une largeur maximale qui varie selon la taille de l'écran, tandis que `container-fluid` occupe toujours 100 % de la largeur disponible.
 
 **5. Priorité entre `style.css` et Bootstrap pour une même propriété**
 
-> 
+> Si les deux fichiers définissent la même propriété, c'est généralement la règle du fichier chargé en dernier qui est appliquée.
 
 **6. Intérêt et coût d'un framework CSS**
 
-> 
-
+> Un framework CSS permet de créer plus rapidement des pages web avec des styles et des composants déjà prêts. Mais il peut alourdir le chargement de la page et limiter certaines personnalisations.
 ---
 
 ## 7. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
+- **Une notion maintenant claire** : L'utilisation de la grille Bootstrap (`container`, `row`, `col-md-6`) pour organiser les éléments et adapter leur disposition selon la taille de l'écran.
+- **Une notion encore floue** : Le fonctionnement de Flexbox, notamment la différence entre `justify-content` et `align-items`.
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
-- **Question à poser en début de séance 2** :
+- **Part du travail assistée par l'IA** (estimation en %) : 20 %.
+- **Question à poser en début de séance 2** : Comment PHP fonctionne-t-il et comment peut-on l'utiliser pour traiter les données d'un formulaire HTML ?
 
 ### Niveau perçu après la séance
 

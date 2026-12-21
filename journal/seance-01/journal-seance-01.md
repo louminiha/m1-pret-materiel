@@ -48,8 +48,9 @@ tableau de ses éléments .
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
-> Réponse :
-
+> Réponse : la difference entre `id` et `name` c'est que id va servir à identifier un element dans une page HTML tandis que name va servir à transmettre ou envoyer cette valeur au serveur.
+`name` est l'attribut qui va servir côté php afin d'obtenir la valeur du champ qui possède ce `name`
+ 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
 > Réponse :

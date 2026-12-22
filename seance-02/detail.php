@@ -30,41 +30,7 @@ if (isset($_GET['id']) && is_numeric($_GET['id'])) {
 ?>
 
 <body>
-    <header>
-        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-            <div class="container">
-                <a class="navbar-brand" href="index.php">
-                    Prêt de matériel
-                </a>
-
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu"
-                    aria-controls="navbarMenu" aria-expanded="false" aria-label="Ouvrir le menu">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-
-                <div class="collapse navbar-collapse" id="navbarMenu">
-                    <ul class="navbar-nav ms-auto">
-
-                        <li class="nav-item">
-                            <a class="nav-link" href="index.php">Accueil</a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a class="nav-link active" aria-current="page" href="liste.php">Équipements</a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a class="nav-link" href="formulaire.php">Nouveau prêt</a>
-                        </li>
-
-                    </ul>
-                    <button id="themeToggle" class="btn btn-outline-light btn-sm ms-lg-3 mt-2 mt-lg-0">
-                        Mode sombre
-                    </button>
-                </div>
-            </div>
-        </nav>
-    </header>
+    <?php include 'inc/header.php'; ?>
 
     <main class="container mt-4">
         <a href="liste.php" class="btn btn-outline-secondary btn-sm mb-3">
@@ -105,16 +71,15 @@ if (isset($_GET['id']) && is_numeric($_GET['id'])) {
             <ul class="list-group">
                 <?php foreach ($prets as $pret): ?>
                     <li class="list-group-item">
-                        <?= e($pret['emprunteur']) ?> · <?= e($pret['date_sortie']) ?> → <?= e($pret['date_retour_prevue']) ?>
+                        <?= e($pret['emprunteur']) ?> · <?= e($pret['date_sortie']) ?> →
+                        <?= e($pret['date_retour_prevue']) ?>
                     </li>
                 <?php endforeach; ?>
             </ul>
         </section>
 
     </main>
-<footer class="text-center text-muted mt-4 py-3">
-            <p class="mb-0">© 2026 ITUniversity</p>
-        </footer>
+    <?php include 'inc/footer.php'; ?>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         const button = document.getElementById("themeToggle");

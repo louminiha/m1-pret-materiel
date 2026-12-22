@@ -16,46 +16,7 @@ $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetc
 ?>
 
 <body>
-    <header>
-        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-            <div class="container">
-                <a class="navbar-brand" href="index.php">
-                    Prêt de matériel
-                </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu"
-                    aria-controls="navbarMenu" aria-expanded="false" aria-label="Ouvrir le menu">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarMenu">
-                    <ul class="navbar-nav ms-auto">
-
-                        <li class="nav-item">
-                            <a class="nav-link" href="index.php">
-                                Accueil
-                            </a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a class="nav-link active" aria-current="page" href="liste.php">
-                                Équipements
-                            </a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a class="nav-link" href="formulaire.php">
-                                Nouveau prêt
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <button id="themeToggle" class="btn btn-outline-light btn-sm ms-lg-3 mt-2 mt-lg-0">
-                                Mode sombre
-                            </button>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-    </header>
+    <?php include 'inc/header.php'; ?>
     <main class="container mt-4">
 
         <div class="table-responsive">
@@ -100,9 +61,7 @@ $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetc
                 </tbody>
             </table>
         </div>
-        <footer class="text-center text-muted mt-4 py-3">
-            <p class="mb-0">© 2026 ITUniversity</p>
-        </footer>
+       <?php include 'inc/footer.php'; ?>
     </main>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>

@@ -54,11 +54,16 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
-> Réponse : Navigation (header, nav, marque, bouton menu, liens) : 23 , pied de page : 3 , script js : 13 , en-tête HTML (DOCTYPE, html, head, métadonnées et CSS) : 8 : au total on a 47 lignes 
+> Réponse : Navigation (header, nav, marque, bouton menu, liens) : 23 , pied de page : 3 , script js : 13 : au total on a 39 lignes 
+> `include` et `require` permettent d'intégrer le contenu d'un fichier PHP dans un autre fichier. La différence est leur comportement en cas de fichier introuvable :
+- `include` génère un avertissement, mais le script continue son exécution.
+- `require` provoque une erreur fatale et interrompt l'exécution du script.
+> Le partage de variables peut être fragile parce que le fichier inclus dépend parfois des variables définies dans le fichier qui l'appelle. Si une variable est absente, mal nommée ou définie trop tard, cela peut provoquer des erreurs ou des comportements inattendus. Il est donc important de bien identifier les variables nécessaires a chaque fichier inclus et de ne pas dépendre de variables implicites.
+
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
-> Réponse :
+> Réponse : 
 
 ---
 
@@ -132,6 +137,15 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée** : Envoi du formulaire avec un champ incorrect ou manquant, puis vérification que les autres valeurs saisies restent affichées.
 - **Apprentissage** :  J'ai appris à réutiliser $_POST pour conserver les données saisies et éviter à l'utilisateur de remplir à nouveau tous les champs après une erreur.
 
+### Échange n° 4
+
+- **Partie / niveau** : Partie 5 · Niveau 2 - factoriser avec include
+- **Essai seul avant le prompt** : J'avais remarqué que la classe `active` était définie manuellement sur le lien « Équipements ». Je cherchais comment faire pour que le menu actif change automatiquement selon la page consultée lorsque l'on "inclut" le header.
+- **Prompt envoyé** : Comment faire varier le menu actif en fonction de la page cliquée ? Est-ce qu'on peut utiliser un attribut pour gérer cela automatiquement ?
+- **Réponse retenue** : Utiliser `basename($_SERVER['PHP_SELF'])` pour récupérer le nom de la page actuelle, puis ajouter dynamiquement la classe `active` avec une condition PHP. Pour la page `detail.php`, qui correspond à la rubrique « Équipements », ajouter également une condition pour garder ce menu actif.
+- **Réponse rejetée ou modifiée** : Aucune. 
+- **Vérification effectuée** : Navigation entre `index.php`, `liste.php`, `detail.php` et `formulaire.php`, puis vérification que le bon élément du menu reste actif sur chaque page.
+- **Apprentissage** : J'ai appris la syntaxe permettant de recuperer la page active pour l'inclure dans le menu de navigation
 ---
 
 ## 6. Erreurs et corrections

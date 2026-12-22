@@ -91,42 +91,7 @@ else if($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['id'])) {
 ?>
 
 <body>
-    <header>
-        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-            <div class="container">
-                <a class="navbar-brand" href="index.php">
-                    Prêt de matériel
-                </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu"
-                    aria-controls="navbarMenu" aria-expanded="false" aria-label="Ouvrir le menu">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarMenu">
-                    <ul class="navbar-nav ms-auto">
-
-                        <li class="nav-item">
-                            <a class="nav-link" href="index.php">
-                                Accueil
-                            </a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a class="nav-link" href="liste.php">
-                                Équipements
-                            </a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a class="nav-link active" aria-current="page" href="formulaire.php">
-                                Nouveau prêt
-                            </a>
-                        </li>
-
-                    </ul>
-                </div>
-            </div>
-        </nav>
-    </header>
+    <?php include 'inc/header.php'; ?>
     <main class="container mt-4">
         <div class="card mb-4">
             <div class="card-body">
@@ -189,9 +154,7 @@ else if($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['id'])) {
                 </form>
             </div>
         </div>
-        <footer class="text-center text-muted mt-4 py-3">
-            <p class="mb-0">© 2026 ITUniversity</p>
-        </footer>
+       <?php include 'inc/footer.php'; ?>
     </main>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>

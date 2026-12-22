@@ -8,7 +8,7 @@
 | **Durée réelle** |  |
 | **Dépôt public** | https://github.com/louminiha/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
-| **Dernier commit** |`Enhance formulaire.php: implement form validation, retain input values on error, and fetch available equipment from the database`|
+| **Dernier commit** |`Update journal-seance-02.md and formulaire.php: enhance detail page to dynamically fetch equipment data and pre-fill form with selected equipment ID`|
 
 ---
 
@@ -33,7 +33,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 10:26 | 1 | Completer les fichiers d'executions du schema.sql et initialisation de la bdd avec sqlite |  | |
 | 10:38 | 2 | Dynamiser l'affichage des elemenents dans la liste des equipements en gettant les donnees de la base | erreur de syntaxe pour ajouter les conditions par rapport aux états | consultation documentation |
 | 11:03 | 3 | Modifier le contenu de formulaire.php pour dynamiser la liste deroulante en gettant les valeurs dans la bdd et gerer l'envoi d'une requete POST avec verifications des donnees avant insertion | Le fait d'effectuer GET et POST dans une meme page php (par rapport à la syntaxe) et la gestion des donnees apres erreur | consultation documentation par rapport aux syntaxes à appliquer|
-| | 4 | | | |
+| 11:20 | 4 | Modifier la page de detail pour le rendre dynamique en gettant l'id obtenu en parametre via l'url et en gettant l'equipement avec cet Id, gestion des erreurs et des exceptions au cas où l'objet n'existe pas | | |
 | | 5 | | | |
 | | 6 | | | |
 | | 7 | | | |
@@ -54,7 +54,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
-> Réponse :
+> Réponse : Navigation (header, nav, marque, bouton menu, liens) : 23 , pied de page : 3 , script js : 13 , en-tête HTML (DOCTYPE, html, head, métadonnées et CSS) : 8 : au total on a 47 lignes 
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 

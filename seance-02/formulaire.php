@@ -83,7 +83,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 }
-
+else if($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['id'])) {
+    //on met la value de l'id dans le formulaire pour pré-remplir le select
+    $id = $_GET['id'];
+    $_POST['equipement'] = $id;
+}
 ?>
 
 <body>

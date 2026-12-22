@@ -8,7 +8,7 @@
 | **Durée réelle** |  |
 | **Dépôt public** | https://github.com/louminiha/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
-| **Dernier commit** |`Update journal-seance-02.md and liste.php: enhance SQL query handling and add search functionality for equipment`|
+| **Dernier commit** |`Update journal-seance-02.md, detail.php, and liste.php: fix XSS vulnerability and enhance search functionality`|
 
 ---
 
@@ -35,7 +35,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 11:03 | 3 | Modifier le contenu de formulaire.php pour dynamiser la liste deroulante en gettant les valeurs dans la bdd et gerer l'envoi d'une requete POST avec verifications des donnees avant insertion | Le fait d'effectuer GET et POST dans une meme page php (par rapport à la syntaxe) et la gestion des donnees apres erreur | consultation documentation par rapport aux syntaxes à appliquer|
 | 11:20 | 4 | Modifier la page de detail pour le rendre dynamique en gettant l'id obtenu en parametre via l'url et en gettant l'equipement avec cet Id, gestion des erreurs et des exceptions au cas où l'objet n'existe pas | | |
 | 11:30 | 5 | factoriser le code en utilisant 'include' pour l'inclusion du header et footer | non connaissance de la syntaxe pour recuperer la page actuelle où l'on inclus le header | utilisation de `basename($_SERVER['PHP_SELF']);` |
-| | 6 | | | |
+| 11:37 | 6 | tester le code avec des failles xss et injection sql | | |
 | | 7 | | | |
 
 ### Questions posées par le TP
@@ -63,8 +63,10 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
-> Réponse : 
-
+> Réponse : Non, une requête préparée ne suffit pas à elle seule à protéger l'application. Elle protège principalement contre les injections SQL en séparant les instructions SQL des données fournies par l'utilisateur. Cependant, elle ne protège pas contre toutes les autres vulnérabilités, comme les attaques XSS.
+>L'échappement HTML et la requête préparée ne sont pas interchangeables, car ils ont des rôles différents :
+- La requête préparée protège les requêtes SQL contre les injections SQL.
+- L'échappement HTML (avec htmlspecialchars() en PHP) empêche l'exécution de code HTML ou JavaScript malveillant lors de l'affichage des données dans une page web.Donc on utilise les deux selon le contexte : les requêtes préparées pour accéder à la base de données et l'échappement HTML pour afficher les données en toute sécurité.
 ---
 
 ## 3. Tests du formulaire (partie 3)
@@ -109,11 +111,21 @@ ORDER BY reference
 
 ### Expérience B : faille XSS
 
-- **Ligne de code sans échappement** :
-- **Valeur enregistrée** :
-- **Comportement observé dans la page** :
-- **Explication** :
-- **Correction appliquée et résultat** :
+- **Ligne de code sans échappement** : ` <li class="list-group-item">
+                       <?= $pret['emprunteur'] ?> · <?= e($pret['date_sortie']) ?> →
+                        <?= e($pret['date_retour_prevue']) ?>
+                    </li> `
+- **Valeur enregistrée** : emprunteur = `<script>alert('XSS')</script>`
+- **Comportement observé dans la page** : il y a une alerte automatique "XSS" qui s'affiche
+- **Explication** : le code a executé automatiquement le script js : `<section>
+            <h3 class="mb-3">Historique des prêts</h3>
+            <ul class="list-group">
+                                    <li class="list-group-item">
+                        <script>alert('XSS')</script> · 2026-12-01 →
+                        2026-12-22                    </li>
+                            </ul>
+        </section>`
+- **Correction appliquée et résultat** : utilisation de l'echappement pour afficher correctement le contenu dans l'attribut 'emprunteur'
 
 ---
 

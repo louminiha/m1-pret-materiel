@@ -71,7 +71,7 @@ if (isset($_GET['id']) && is_numeric($_GET['id'])) {
             <ul class="list-group">
                 <?php foreach ($prets as $pret): ?>
                     <li class="list-group-item">
-                        <?= e($pret['emprunteur']) ?> · <?= e($pret['date_sortie']) ?> →
+                        <?=  e($pret['emprunteur']) ?> · <?= e($pret['date_sortie']) ?> →
                         <?= e($pret['date_retour_prevue']) ?>
                     </li>
                 <?php endforeach; ?>

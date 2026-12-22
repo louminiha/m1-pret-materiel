@@ -13,6 +13,7 @@ require __DIR__ . '/inc/db.php';
 
 $pdo = connecter();
 $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+$search = '';
 if (isset($_GET['search']) && !empty(trim($_GET['search']))) {
     $search = $_GET['search'];
     $search = trim($search);
@@ -27,7 +28,7 @@ if (isset($_GET['search']) && !empty(trim($_GET['search']))) {
     <main class="container mt-4">
         <form method="GET" class="mb-3">
             <div class="input-group">
-                <input type="search" name="search" id="searchInput" class="form-control" value="<?= $_GET['search'] ?>"
+                <input type="search" name="search" id="searchInput" class="form-control" value="<?= $search ?>"
                     placeholder="Rechercher un équipement...">
                 <button type="submit" class="btn btn-secondary">
                     Rechercher

@@ -28,7 +28,9 @@ if (isset($_GET['id']) && is_numeric($_GET['id'])) {
     $stmt->bindParam("id", $id, PDO::PARAM_INT);
     $stmt->execute();
     $prets = $stmt->fetchAll(PDO::FETCH_ASSOC);
-    $pret = $prets[0];
+    if(count($prets) > 0) {
+        $pret = $prets[0];
+    }
 }
 if ($pret != null && $pret['date_retour_effective'] === null) {
     $ispretencours = true;
@@ -103,17 +105,7 @@ if ($pret != null && $pret['date_retour_effective'] === null) {
     </main>
     <?php include 'inc/footer.php'; ?>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-        const button = document.getElementById("themeToggle");
-        function modifiertheme() {
-            const html = document.documentElement;
-            const isDark = html.getAttribute("data-bs-theme") === "dark";
-
-            html.setAttribute("data-bs-theme", isDark ? "light" : "dark");
-            button.textContent = isDark ? " Mode sombre" : "Mode clair";
-        }
-        button.addEventListener("click", modifiertheme);
-    </script>
+    <script src="inc/script.js"></script>
 </body>
 
 </html>

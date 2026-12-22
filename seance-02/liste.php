@@ -80,17 +80,7 @@ if (isset($_GET['search']) && !empty(trim($_GET['search']))) {
         <?php include 'inc/footer.php'; ?>
     </main>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-        const button = document.getElementById("themeToggle");
-        function modifiertheme() {
-            const html = document.documentElement;
-            const isDark = html.getAttribute("data-bs-theme") === "dark";
-
-            html.setAttribute("data-bs-theme", isDark ? "light" : "dark");
-            button.textContent = isDark ? " Mode sombre" : "Mode clair";
-        }
-        button.addEventListener("click", modifiertheme);
-    </script>
+    <script src="inc/script.js"></script>
 </body>
 
 </html>

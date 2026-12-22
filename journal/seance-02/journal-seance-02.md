@@ -5,10 +5,10 @@
 | **Numéro ETU** | ETU003224 |
 | **Nom et prénom** | RAZANAKOTO Miharisoa Hasimanitriniaina |
 | **Date** | 22/12/2026 |
-| **Durée réelle** |  |
+| **Durée réelle** | 2h 15  |
 | **Dépôt public** | https://github.com/louminiha/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
-| **Dernier commit** |`Add functionality to manage equipment returns and update status in detail view`|
+| **Dernier commit** |`Refactor theme toggle and improve return validation`|
 
 ---
 
@@ -73,12 +73,12 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Test | Résultat observé | Conforme au cahier des charges ? |
 |---|---|---|
-| Formulaire vide | | |
-| E-mail invalide | | |
-| Retour antérieur à la sortie | | |
-| Prêt valide : prêt enregistré, état de l'équipement modifié | | |
-| Actualisation (F5) après enregistrement | | |
-| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | | |
+| Formulaire vide |erreur : nom de l'emprunteur/e-mail/date sortie et date prevue en required |  oui |
+| E-mail invalide | erreur : e-mail non valide| oui |
+| Retour antérieur à la sortie | erreur : date de retour anterieur a la sortie | |
+| Prêt valide : prêt enregistré, état de l'équipement modifié | modification de l'etat de l'equipement et ajout d'un nouveau pret | oui |
+| Actualisation (F5) après enregistrement | renvoie de la requete POST d'avant | non, on doit rediriger la requete apres validation |
+| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | Le serveur refuse l'enregistrement du prêt car l'équipement n'est plus disponible.| Oui, si cette vérification est bien effectuée côté PHP.|
 
 ---
 
@@ -161,7 +161,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Partie / niveau** : Partie 3 - niveau 2 : conservation des erreurs après une erreur
 - **Essai seul avant le prompt** : J'avais remarqué que les champs du formulaire devenaient vides après son envoi lorsqu'une erreur de validation survenait. Je cherchais un moyen de conserver les informations déjà saisies.
 - **Prompt envoyé** : Comment faire pour que les valeurs des champs ne disparaissent pas après l'envoi du formulaire lorsqu'une erreur survient  ? 
-- **Réponse retenue** :   Réutiliser les données de $_POST dans les champs HTML avec $_POST['nom_du_champ'] ?? ''. Pour les listes déroulantes, utiliser une condition avec selected, et pour les zones de texte, replacer la valeur entre les balises <textarea>.
+- **Réponse retenue** :   Réutiliser les données de $_POST dans les champs HTML avec $_POST['nom_du_champ'] ?? ''. Pour les listes déroulantes, utiliser une condition avec selected, et pour les zones de texte, replacer la valeur entre les balises `<textarea>`.
 - **Réponse rejetée ou modifiée** : Aucune
 - **Vérification effectuée** : Envoi du formulaire avec un champ incorrect ou manquant, puis vérification que les autres valeurs saisies restent affichées.
 - **Apprentissage** :  J'ai appris à réutiliser $_POST pour conserver les données saisies et éviter à l'utilisateur de remplir à nouveau tous les champs après une erreur.
@@ -181,9 +181,12 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiqués.
 
-| Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
+| Message d'erreur ou symptôme observé | Cause trouvée | Correction appliquée | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+| Erreur de syntaxe lors de l'ajout des conditions sur les états des équipements. | Mauvaise syntaxe dans la construction de la condition SQL. | Correction de la syntaxe de la requête et vérification des valeurs d'état utilisées. | Vérifier la syntaxe SQL et tester les requêtes progressivement. |
+| Les données saisies dans le formulaire disparaissent après une erreur de validation. | Les champs du formulaire ne récupéraient pas les anciennes valeurs envoyées en POST. | Réutilisation des valeurs de `$_POST` avec `?? ''` dans les champs du formulaire. | Prévoir la conservation des valeurs saisies en cas d'erreur de validation. |
+| Le menu de navigation ne change pas automatiquement d'élément actif selon la page consultée. | La classe `active` était définie manuellement dans le menu. | Utilisation de `basename($_SERVER['PHP_SELF'])` pour identifier la page actuelle et appliquer dynamiquement la classe `active`. | Centraliser la navigation et gérer dynamiquement la page active. |
+| La condition de vérification de la date de retour ne fonctionnait pas comme prévu. | La date de retour pouvait être une chaîne vide et pas uniquement `null`. | Vérification des deux cas avec `!== null` et `!== ""`. | Vérifier les valeurs réellement retournées par la base de données avant de construire les conditions. |
 
 ---
 
@@ -191,7 +194,7 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 - **Défi choisi** (A, B, C ou D) : A 
 - **Démarche suivie** : creation du boutton "enregistrer" sur l'historique des prets dans la page de detail avec l'affichage de l'etat du pret en cours, c'est retour.php qui va intercepter cette requete, verifier si c'est vraiment une requete $_POST et updater la bdd ensuite 
-- **Résultat** (captures dans `journal/seance-02/captures/`) :
+- **Résultat** (captures dans `journal/seance-02/captures/`) : resultat du avant enregistrement puis apres
 - **Limites constatées** : 
 
 ---
@@ -226,25 +229,25 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
+- **Une notion maintenant claire** : comment les éléments/instructions php interagissent entre elles
 - **Une notion encore floue** :
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Part du travail assistée par l'IA** (estimation en %) : 18
 - **Trois répétitions ou défauts repérés dans mon code actuel** (pour la séance 3) :
-  1.
-  2.
-  3.
-- **Question à poser en début de séance 3** :
+  1. Chaque page PHP mélange encore le SQL, le traitement POST/GET, les validations et le HTML. Cette organisation rend les fichiers plus longs et leurs responsabilités difficiles à tester séparément.
+  2. Les requêtes préparées et les valeurs d'état comme `Disponible` et `Prêté` sont répétées dans plusieurs pages. Ces règles pourraient être centralisées dans des fonctions ou une petite couche d'accès aux données.
+  3. Les en-têtes HTML, les scripts et les liens importants restent répétés ou codés en dur dans plusieurs fichiers. 
+- **Question à poser en début de séance 3** : comment faire pour mieux organiser l'application afin d' éviter de répéter le même code et séparer les différentes responsabilités (traitement des données, logique PHP et affichage HTML)
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☐ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☐ |
-| Requêtes préparées | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☐ | ☐ |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☒ |
+| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☒ |
+| Requêtes préparées | ☐ | ☐ | ☐ | ☒ |
+| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☒ |
+| Échappement et failles XSS | ☐ | ☐ | ☒ | ☐ |
 
 ---
 

@@ -75,7 +75,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |---|---|---|
 | Formulaire vide |erreur : nom de l'emprunteur/e-mail/date sortie et date prevue en required |  oui |
 | E-mail invalide | erreur : e-mail non valide| oui |
-| Retour antérieur à la sortie | erreur : date de retour anterieur a la sortie | |
+| Retour antérieur à la sortie | erreur : date de retour anterieur a la sortie |oui |
 | Prêt valide : prêt enregistré, état de l'équipement modifié | modification de l'etat de l'equipement et ajout d'un nouveau pret | oui |
 | Actualisation (F5) après enregistrement | renvoie de la requete POST d'avant | non, on doit rediriger la requete apres validation |
 | Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | Le serveur refuse l'enregistrement du prêt car l'équipement n'est plus disponible.| Oui, si cette vérification est bien effectuée côté PHP.|
@@ -230,8 +230,8 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 ## 9. Bilan
 
 - **Une notion maintenant claire** : comment les éléments/instructions php interagissent entre elles
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
+- **Une notion encore floue** : Aucune (pour le moment)
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :Aucune (pour le moment)
 - **Part du travail assistée par l'IA** (estimation en %) : 18
 - **Trois répétitions ou défauts repérés dans mon code actuel** (pour la séance 3) :
   1. Chaque page PHP mélange encore le SQL, le traitement POST/GET, les validations et le HTML. Cette organisation rend les fichiers plus longs et leurs responsabilités difficiles à tester séparément.

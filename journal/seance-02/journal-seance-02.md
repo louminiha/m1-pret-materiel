@@ -8,8 +8,7 @@
 | **Durée réelle** | 2h 15  |
 | **Dépôt public** | https://github.com/louminiha/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
-| **Dernier commit** |`Refactor theme toggle and improve return validation`|
-
+| **Dernier commit** |`Verification : Fix state checks for equipment and loan return date in detail view
 ---
 
 ## 1. Avant de commencer (3 min)

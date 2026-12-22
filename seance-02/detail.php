@@ -60,7 +60,7 @@ if ($pret != null && $pret['date_retour_effective'] === null) {
                         Salle B12
                         · acheté en 2013
                     </p>
-                    <?php if ($equipement['etat'] === 'Disponible'): ?>
+                    <?php if (e($equipement['etat']) === 'Disponible'): ?>
                         <a href="formulaire.php?id=<?= e($equipement['id']) ?>" class="btn btn-primary">
                             Emprunter
                         </a>
@@ -84,7 +84,7 @@ if ($pret != null && $pret['date_retour_effective'] === null) {
                             <?= e($pret['date_retour_prevue']) ?>
                         </span>
                         
-                        <?php if ($pret['date_retour_effective'] === null): ?>
+                        <?php if (e($pret['date_retour_effective']) === null): ?>
                             <span class="badge bg-warning text-black">
                                 Prêt en cours
                             </span>

@@ -13,6 +13,8 @@ require __DIR__ . '/inc/db.php';
 $pdo = connecter();
 $equipement = null;
 $prets = array();
+$ispretencours = false;
+$pret = null;
 if (isset($_GET['id']) && is_numeric($_GET['id'])) {
     $id = $_GET['id'];
     $sql = "SELECT * FROM equipements WHERE id = :id";
@@ -26,6 +28,10 @@ if (isset($_GET['id']) && is_numeric($_GET['id'])) {
     $stmt->bindParam("id", $id, PDO::PARAM_INT);
     $stmt->execute();
     $prets = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    $pret = $prets[0];
+}
+if ($pret != null && $pret['date_retour_effective'] === null) {
+    $ispretencours = true;
 }
 ?>
 
@@ -70,10 +76,26 @@ if (isset($_GET['id']) && is_numeric($_GET['id'])) {
             <h3 class="mb-3">Historique des prêts</h3>
             <ul class="list-group">
                 <?php foreach ($prets as $pret): ?>
-                    <li class="list-group-item">
-                        <?=  e($pret['emprunteur']) ?> · <?= e($pret['date_sortie']) ?> →
-                        <?= e($pret['date_retour_prevue']) ?>
-                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>
+                            <?= e($pret['emprunteur']) ?> · <?= e($pret['date_sortie']) ?> →
+                            <?= e($pret['date_retour_prevue']) ?>
+                        </span>
+                        
+                        <?php if ($pret['date_retour_effective'] === null): ?>
+                            <span class="badge bg-warning text-black">
+                                Prêt en cours
+                            </span>
+                        </li>
+                        <form action="retour.php" method="POST">
+                            <input type="hidden" name="pret_id" value="<?= (int) e($pret['id']) ?>">
+                            <li class="list-group-item">
+                                <button type="submit" class="btn btn-outline-success btn-sm">
+                                    Enregistrer le retour
+                                </button>
+                            </li>
+                        </form>
+                    <?php endif; ?>
                 <?php endforeach; ?>
             </ul>
         </section>

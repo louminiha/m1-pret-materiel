@@ -8,7 +8,7 @@
 | **Durée réelle** |  |
 | **Dépôt public** | https://github.com/louminiha/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
-| **Dernier commit** |`Update journal-seance-02.md, detail.php, and liste.php: fix XSS vulnerability and enhance search functionality`|
+| **Dernier commit** |`Add functionality to manage equipment returns and update status in detail view`|
 
 ---
 
@@ -36,7 +36,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 11:20 | 4 | Modifier la page de detail pour le rendre dynamique en gettant l'id obtenu en parametre via l'url et en gettant l'equipement avec cet Id, gestion des erreurs et des exceptions au cas où l'objet n'existe pas | | |
 | 11:30 | 5 | factoriser le code en utilisant 'include' pour l'inclusion du header et footer | non connaissance de la syntaxe pour recuperer la page actuelle où l'on inclus le header | utilisation de `basename($_SERVER['PHP_SELF']);` |
 | 11:37 | 6 | tester le code avec des failles xss et injection sql | | |
-| | 7 | | | |
+| 11:50 | 7 | Ajouter, dans l'historique, un bouton « Enregistrer le retour » pour les prêts en cours. L'action passe par retour.php, n'accepte que POST, renseigne la date de retour effective et remet l'équipement à l'état « Disponible » dans une transaction | par rapport a la condition de verification `$pret["date_retour_effective"] !== null` | en fait c'etait vide du coup on devait ajouter une deuxieme condition $pret["date_retour_effective"] !== null || $pret["date_retour_effective"] !== "" |
 
 ### Questions posées par le TP
 
@@ -189,10 +189,10 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
+- **Défi choisi** (A, B, C ou D) : A 
+- **Démarche suivie** : creation du boutton "enregistrer" sur l'historique des prets dans la page de detail avec l'affichage de l'etat du pret en cours, c'est retour.php qui va intercepter cette requete, verifier si c'est vraiment une requete $_POST et updater la bdd ensuite 
 - **Résultat** (captures dans `journal/seance-02/captures/`) :
-- **Limites constatées** :
+- **Limites constatées** : 
 
 ---
 
@@ -200,27 +200,27 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 **1. Différence entre GET et POST, avec un usage de chacun dans l'application**
 
-> 
+> les 2 sont tout d'abord deux méthodes HTTP et vont servir à recuperer des donnees entre 2 pages php, sauf que c'est la maniere dont ils transmettent les donnees qui est differente, pour GET les donnees sont envoyees dans l'URL sous forme de paramètres, tandis que pour POST non, les donnees sont transmises dans le corps de la requête et ne sont donc pas directement visibles dans l'URL
 
 **2. Pourquoi une requête préparée plutôt qu'une concaténation ?**
 
-> 
+> On utilise une requête préparée plutôt qu'une concaténation parce qu'elle permet de séparer la requête SQL des données fournies par l'utilisateur. Cela évite qu'une donnée saisie soit interprétée comme une partie de la requête SQL, ce qui protège notamment contre les injections SQL. Elle rend également le code plus propre et plus facile à maintenir.
 
 **3. Rôle de `htmlspecialchars`, et faille évitée**
 
-> 
+> htmlspecialchars() permet de convertir les caractères spéciaux HTML en entités HTML afin qu'ils soient affichés comme du texte plutôt que d'être interprétés par le navigateur. Cela permet notamment d'éviter les attaques XSS , où un utilisateur malveillant pourrait injecter du code js dans une page web.
 
 **4. Pourquoi rediriger après un POST réussi ?**
 
-> 
+> Cela permet d'éviter les doublons, par exemple enregistrer deux fois le même emprunt.
 
 **5. Différence entre `include` et `require`**
 
-> 
+> La différence est que si le fichier à inclure est introuvable, include génère un avertissement, mais le script continue de s'exécuter, tandis que require génère une erreur fatale et arrête l'exécution du script
 
 **6. Deux défauts de l'organisation actuelle du code (une page, un fichier)**
 
-> 
+> Le premier défaut est la répétition du code dans plusieurs pages, notamment pour la navigation et le pied de page, ce qui rend les modifications plus longues. Le deuxième est que chaque page contient plusieurs responsabilités à la fois (HTML, PHP, traitement des formulaires et accès à la base de données), ce qui rend le code moins lisible, plus difficile à maintenir et à faire évoluer
 
 ---
 

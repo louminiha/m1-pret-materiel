@@ -8,7 +8,7 @@
 | **Durée réelle** |  |
 | **Dépôt public** | https://github.com/louminiha/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
-| **Dernier commit** |`Update journal-seance-02.md and formulaire.php: enhance detail page to dynamically fetch equipment data and pre-fill form with selected equipment ID`|
+| **Dernier commit** |`Add header and footer components for consistent layout across pages`|
 
 ---
 

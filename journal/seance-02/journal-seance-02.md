@@ -30,8 +30,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| 09:46 | 1 | Completer les fichiers d'executions du schema.sql et initialisation de la bdd avec sqlite |  | |
-|  | 2 | | | |
+| 10:26 | 1 | Completer les fichiers d'executions du schema.sql et initialisation de la bdd avec sqlite |  | |
+| 10:38 | 2 | Dynamiser l'affichage des elemenents dans la liste des equipements en gettant les donnees de la base | erreur de syntaxe pour ajouter les conditions par rapport aux états | consultation documentation |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -46,7 +46,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
-> Réponse :
+> Réponse : la différence entre `<?= ... ?>` et `<?php echo ... ?>` c'est que ceci : `<?= ... ?>` va servir principalement à afficher une valeur obtenue par un élément php, et `<?php echo ... ?>` peut être utilisé pour le même principe mais `<?php ... ?>` va surtout servir à inserer les instructions php tel que une boucle, une condition etc.. 
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 

@@ -8,6 +8,12 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="css/style.css" rel="stylesheet">
 </head>
+<?php
+require __DIR__ . '/inc/db.php';
+
+$pdo = connecter();
+$equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+?>
 
 <body>
     <header>
@@ -65,39 +71,32 @@
                 </thead>
 
                 <tbody>
-                    <tr>
-                        <td>VP-001</td>
-                        <td>Vidéoprojecteur</td>
-                        <td>
-                            <span class="badge bg-success">Disponible</span>
-                        </td>
-                        <td><a href="detail.php" class="btn btn-outline-primary btn-sm">
-                                Voir
-                            </a></td>
-                    </tr>
-
-                    <tr>
-                        <td>PC-001</td>
-                        <td>Ordinateur portable</td>
-                        <td>
-                            <span class="badge bg-warning text-dark">En prêt</span>
-                        </td>
-                        <td><a href="detail.php" class="btn btn-outline-primary btn-sm">
-                                Voir
-                            </a></td>
-                    </tr>
-
-                    <tr>
-                        <td>TB-001</td>
-                        <td>Tablette</td>
-                        <td>
-                            <span class="badge bg-danger">En panne</span>
-                        </td>
-                        <td><a href="detail.php" class="btn btn-outline-primary btn-sm">
-                                Voir
-                            </a></td>
-                    </tr>
-
+                    <?php foreach ($equipements as $eq): ?>
+                        <tr>
+                            <td><?= e($eq['reference']) ?></td>
+                            <td><?= e($eq['designation']) ?></td>
+                            <td>
+                                <?php if (e(strtolower($eq['etat'])) === 'disponible') { 
+                                    ?>
+                                    <span class="badge bg-success"><?= e($eq['etat']) ?></span>
+                                    <?php } else if(e(strtolower($eq['etat'])) === 'en panne') { ?>
+                                    <span class="badge bg-danger "><?= e($eq['etat']) ?></span>
+                                    <?php } else { ?>
+                                    <span class="badge bg-warning text-black"><?= e($eq['etat']) ?></span>
+                                <?php } ?>
+                            </td>
+                            <td><a href="detail.php?id=<?= (int) e($eq['id']) ?>" class="btn btn-outline-primary btn-sm">
+                                    Voir
+                                </a></td>
+                        </tr>
+                    <?php endforeach; ?>
+                    <?php if (count($equipements) <= 0): ?>
+                        <tr>
+                            <td colspan="4" class="text-center">
+                                Aucun équipement disponible.
+                            </td>
+                        </tr>
+                    <?php endif; ?>
                 </tbody>
             </table>
         </div>

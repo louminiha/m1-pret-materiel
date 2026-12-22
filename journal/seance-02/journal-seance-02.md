@@ -8,7 +8,7 @@
 | **Durée réelle** |  |
 | **Dépôt public** | https://github.com/louminiha/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
-| **Dernier commit** |`Fix database connection and initialization in seance-02: correct PDO instantiation and method calls in db.php and init.php`|
+| **Dernier commit** |`Enhance formulaire.php: implement form validation, retain input values on error, and fetch available equipment from the database`|
 
 ---
 
@@ -32,7 +32,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |---|---|---|---|---|
 | 10:26 | 1 | Completer les fichiers d'executions du schema.sql et initialisation de la bdd avec sqlite |  | |
 | 10:38 | 2 | Dynamiser l'affichage des elemenents dans la liste des equipements en gettant les donnees de la base | erreur de syntaxe pour ajouter les conditions par rapport aux états | consultation documentation |
-| | 3 | | | |
+| 11:03 | 3 | Modifier le contenu de formulaire.php pour dynamiser la liste deroulante en gettant les valeurs dans la bdd et gerer l'envoi d'une requete POST avec verifications des donnees avant insertion | Le fait d'effectuer GET et POST dans une meme page php (par rapport à la syntaxe) et la gestion des donnees apres erreur | consultation documentation par rapport aux syntaxes à appliquer|
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -98,28 +98,39 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 ## 5. Journal IA
 
 Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » et passez à la section suivante.
-
+- POST et GET dans une meme page, syntaxe a appliquer
+- verification e-mail correct
+- faire en sorte que les values ne disparaissent pas apres envoi en cas d'erreur
+- validation du formulaire , suggestion avec card-body pour un rendu pluis harmonieux
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
-- **Réponse rejetée ou modifiée**, avec la raison :
-- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) :
-- **Apprentissage** (une phrase, avec vos mots) :
+- **Partie / niveau** : Partie 3 - niveau 2 : Traitement du formulaire PHP.
+- **Essai seul avant le prompt** (durée, résultat) : je ne savais pas le syntaxe à appliquer pour savoir si la requête envoyée est un POST ou un GET dans une même page php
+- **Prompt envoyé** : Quelle syntaxe faut-il utiliser pour afficher le formulaire en GET et traiter son envoi en POST ?
+- **Réponse retenue** (résumé) : Utiliser $_SERVER['REQUEST_METHOD'] === 'POST' pour exécuter le traitement uniquement lorsque le formulaire est envoyé avec la méthode POST. Lorsque la page est consultée normalement, la requête GET permet simplement d'afficher le formulaire.
+- **Réponse rejetée ou modifiée**, avec la raison : Aucune rejetée
+- **Vérification effectuée** : Relecture du code et test de l'affichage du formulaire ainsi que de son envoi dans le navigateur.
+- **Apprentissage** (une phrase, avec vos mots) : : J'ai appris qu'une même page PHP peut afficher un formulaire lors d'une requête GET et traiter les données lors d'une requête POST grâce à $_SERVER['REQUEST_METHOD']
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
-- **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
-- **Apprentissage** :
+- **Partie / niveau** : Partie 3 - niveau 2 : validation des données du formulaire, notamment l'email 
+- **Essai seul avant le prompt** : J'avais utilisé un champ HTML de type email, mais je voulais également vérifier que l'adresse saisie était réellement valide côté PHP.
+- **Prompt envoyé** :Comment vérifier en PHP qu'une adresse e-mail possède un format correct avant de l'enregistrer dans la base de données  ? 
+- **Réponse retenue** :  Utiliser filter_var($email, FILTER_VALIDATE_EMAIL) pour vérifier le format de l'adresse e-mail. Si la fonction retourne false, afficher un message d'erreur.
+- **Réponse rejetée ou modifiée** : Aucune
+- **Vérification effectuée** : Tests avec une adresse e-mail correcte et plusieurs formats incorrects dans le navigateur.
+- **Apprentissage** : J'ai appris à utiliser filter_var() et FILTER_VALIDATE_EMAIL pour renforcer la validation des données côté serveur.
 
-*(Dupliquez le bloc autant de fois que nécessaire.)*
+### Échange n° 3
+
+- **Partie / niveau** : Partie 3 - niveau 2 : conservation des erreurs après une erreur
+- **Essai seul avant le prompt** : J'avais remarqué que les champs du formulaire devenaient vides après son envoi lorsqu'une erreur de validation survenait. Je cherchais un moyen de conserver les informations déjà saisies.
+- **Prompt envoyé** : Comment faire pour que les valeurs des champs ne disparaissent pas après l'envoi du formulaire lorsqu'une erreur survient  ? 
+- **Réponse retenue** :   Réutiliser les données de $_POST dans les champs HTML avec $_POST['nom_du_champ'] ?? ''. Pour les listes déroulantes, utiliser une condition avec selected, et pour les zones de texte, replacer la valeur entre les balises <textarea>.
+- **Réponse rejetée ou modifiée** : Aucune
+- **Vérification effectuée** : Envoi du formulaire avec un champ incorrect ou manquant, puis vérification que les autres valeurs saisies restent affichées.
+- **Apprentissage** :  J'ai appris à réutiliser $_POST pour conserver les données saisies et éviter à l'utilisateur de remplir à nouveau tous les champs après une erreur.
 
 ---
 

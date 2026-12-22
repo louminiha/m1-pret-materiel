@@ -34,7 +34,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 10:38 | 2 | Dynamiser l'affichage des elemenents dans la liste des equipements en gettant les donnees de la base | erreur de syntaxe pour ajouter les conditions par rapport aux états | consultation documentation |
 | 11:03 | 3 | Modifier le contenu de formulaire.php pour dynamiser la liste deroulante en gettant les valeurs dans la bdd et gerer l'envoi d'une requete POST avec verifications des donnees avant insertion | Le fait d'effectuer GET et POST dans une meme page php (par rapport à la syntaxe) et la gestion des donnees apres erreur | consultation documentation par rapport aux syntaxes à appliquer|
 | 11:20 | 4 | Modifier la page de detail pour le rendre dynamique en gettant l'id obtenu en parametre via l'url et en gettant l'equipement avec cet Id, gestion des erreurs et des exceptions au cas où l'objet n'existe pas | | |
-| | 5 | | | |
+| 11:30 | 5 | factoriser le code en utilisant 'include' pour l'inclusion du header et footer | non connaissance de la syntaxe pour recuperer la page actuelle où l'on inclus le header | utilisation de `basename($_SERVER['PHP_SELF']);` |
 | | 6 | | | |
 | | 7 | | | |
 

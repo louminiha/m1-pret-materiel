@@ -5,10 +5,10 @@
 | **Numéro ETU** | ETU003224 |
 | **Nom et prénom** | RAZANAKOTO Miharisoa Hasimanitriniaina |
 | **Date** | 22/12/2026 |
-| **Durée réelle** | 2h |
+| **Durée réelle** |  |
 | **Dépôt public** | https://github.com/louminiha/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
-| **Dernier commit** |`Add initial files for séance 2: create journal, HTML structure, CSS, and database schema`|
+| **Dernier commit** |`Fix database connection and initialization in seance-02: correct PDO instantiation and method calls in db.php and init.php`|
 
 ---
 
@@ -30,8 +30,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
-| | 2 | | | |
+| 09:46 | 1 | Completer les fichiers d'executions du schema.sql et initialisation de la bdd avec sqlite |  | |
+|  | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -42,7 +42,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 1 : quelle différence de comportement entre `php init.php` lancé une première fois et une seconde fois ? Quel rôle joue `PDO::ERRMODE_EXCEPTION` ? Pourquoi le fichier `.sqlite` n'est-il pas versionné ?**
 
-> Réponse :
+> Réponse : en fait il n'y a aucune différence à lancer le script une premiere ou une deuxieme fois vu que ca supprime les donnees si ça a existé et ca re-crée de nouveau sans que les anciennes sont là. `PDO::ERRMODE_EXCEPTION` va servir à remonter l' exception, s'il y en a, obtenu par la bdd
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 

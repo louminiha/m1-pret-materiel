@@ -8,7 +8,7 @@
 | **Durée réelle** |  |
 | **Dépôt public** | https://github.com/louminiha/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
-| **Dernier commit** |`Add header and footer components for consistent layout across pages`|
+| **Dernier commit** |`Update journal-seance-02.md and liste.php: enhance SQL query handling and add search functionality for equipment`|
 
 ---
 
@@ -84,11 +84,28 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 ### Expérience A : injection SQL
 
-- **Requête avec concaténation** (copiez la ligne de code) :
-- **Recherche normale** (valeur saisie et résultat) :
+- **Requête avec concaténation** (copiez la ligne de code) : $search = trim($_GET['search'] ?? '');
+
+    $sql = "SELECT * FROM equipements
+        WHERE reference LIKE '%" . $search . "%'
+        OR designation LIKE '%" . $search . "%'
+        ORDER BY reference";
+    $stmt = $pdo->query($sql);
+    $equipements = $stmt->fetchAll();
+- **Recherche normale** (valeur saisie et résultat) : cam -> resultat : 1 resultat - caméra 
 - **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication :
-- **Correction appliquée** (copiez la ligne de code) :
-- **Résultat après correction** :
+> SELECT * FROM equipements
+WHERE reference LIKE '%' OR '1'='1' --%'
+OR designation LIKE '%' OR '1'='1' --%'
+ORDER BY reference
+> le resultat affiché est 4 resultat (toutes les elements donc)
+> ce resultat s'explique par le fait que la requete est devenue toujours vraie
+- **Correction appliquée** (copiez la ligne de code) :  $search = $_GET['search'];
+    $search = trim($search);
+    $stmt = $pdo->prepare('SELECT * FROM equipements WHERE reference LIKE :search OR designation LIKE :search ORDER BY reference');
+    $stmt->execute(['search' => "%$search%"]);
+    $equipements = $stmt->fetchAll();
+- **Résultat après correction** : Aucun équipement disponible.
 
 ### Expérience B : faille XSS
 

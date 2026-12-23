@@ -47,7 +47,7 @@ function action_detail(int $id): void
         'SELECT * FROM prets WHERE equipement_id = :id ORDER BY date_sortie DESC, id DESC'
     );
     $stmt->execute(['id' => $id]);
-
+    
     vue('detail', [
         'equipement' => $equipement,
         'prets' => $stmt->fetchAll(),
@@ -148,7 +148,8 @@ function action_enregistrer(): void
         $stmt = $pdo->prepare("UPDATE equipements SET etat = 'Prêté' WHERE id = :id");
         $stmt->execute(['id' => $valeurs['equipement']]);
         $pdo->commit();
-
+        
+        definir_message('Le prêt a été enregistré avec succès.');
         rediriger('/equipements/' . $valeurs['equipement']);
     } catch (PDOException $exception) {
         if ($pdo->inTransaction()) {
@@ -190,7 +191,7 @@ function action_retour(int $id): void
         $stmt = $pdo->prepare("UPDATE equipements SET etat = 'Disponible' WHERE id = :id");
         $stmt->execute(['id' => $idEquipement]);
         $pdo->commit();
-
+        definir_message('Le retour a été enregistré avec succès.');
         rediriger('/equipements/' . $idEquipement);
     } catch (PDOException $exception) {
         if ($pdo->inTransaction()) {

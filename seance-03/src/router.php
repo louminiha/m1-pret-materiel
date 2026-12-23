@@ -5,7 +5,8 @@ function repartir(string $methode, string $chemin, array $routes): void
 
     foreach ($routes as [$methode_route, $motif, $action]) {
         // echo "Vérification de la route : méthode = $methode_route, motif = $motif, action = $action\n"; // Ligne de débogage
-        if (preg_match($motif, $chemin, $trouve) !== 1) {
+        $motif = preg_replace('/\{id\}/', '([0-9]+)', $motif);
+        if (preg_match('#^' . $motif . '$#', $chemin, $trouve) !== 1) {
             continue;
         }
         $chemin_connu = true;

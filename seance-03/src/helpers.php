@@ -54,3 +54,15 @@ function erreur(int $code, string $message): void
     vue('erreur', ['code' => $code, 'message' => $message], 'Erreur ' . $code);
     exit;
 }
+function definir_message(string $message): void
+{
+    $_SESSION['message_flash'] = $message;
+}
+
+function recuperer_message(): ?string
+{
+    $message = $_SESSION['message_flash'] ?? null;
+    unset($_SESSION['message_flash']);
+
+    return $message;
+}

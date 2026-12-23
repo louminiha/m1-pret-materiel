@@ -54,7 +54,11 @@ $nouveauPretActif = $chemin === '/prets/nouveau';
             </div>
         </nav>
     </header>
-
+   <?php if ($message = recuperer_message()): ?>
+    <div class="alert alert-success text-center mb-0 flash-message" role="alert">
+        <?= e($message) ?>
+    </div>
+<?php endif; ?>
     <main class="container mt-4">
         <?= $contenu ?>
     </main>
@@ -69,6 +73,21 @@ $nouveauPretActif = $chemin === '/prets/nouveau';
             const isDark = html.getAttribute("data-bs-theme") === "dark";
             html.setAttribute("data-bs-theme", isDark ? "light" : "dark");
             button.textContent = isDark ? "Mode sombre" : "Mode clair";
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const message = document.querySelector('.flash-message');
+
+            if (message) {
+                setTimeout(() => {
+                    message.style.transition = 'opacity 0.5s ease';
+                    message.style.opacity = '0';
+
+                    setTimeout(() => {
+                        message.remove();
+                    }, 500);
+                }, 3000);
+            }
         });
     </script>
 </body>

@@ -8,7 +8,7 @@
 | **Durée réelle** |  |
 | **Dépôt public** | https://github.com/louminiha/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
-| **Dernier commit** |`Update session journal: enhance error handling, clarify database exposure risks, and reinforce architecture rules for sensitive files` |
+| **Dernier commit** |`Implement flash message system for loan actions: add session handling, define message functions, and update layout for user feedback` |
 | **Système et version de PHP** |`Windows 11 - PHP 8.4.29`   |
 
 ---
@@ -45,7 +45,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | | 3.6 | Modification de init.php pour utiliser le config et le db  et du dossier inc/. Vérification finale de l'application | | |
 | | 4 | Réalisation des tests du routeur avec curl.exe -i pour vérifier les méthodes HTTP, les routes dynamiques, les paramètres GET et les codes de réponse. Vérification des cas d'erreur (équipement inexistant, identifiant invalide et route non autorisée) | | |
 | | 5 | Réalisation de l'expérience d'exposition de la base de données SQLite en déplaçant temporairement data/pret.sqlite dans public/, puis test de son accès depuis le navigateur. Vérification de l'inaccessibilité des fichiers internes (src/, templates) lorsqu'ils sont situés en dehors de la racine publique. | Compréhension de la différence entre les fichiers accessibles directement depuis le navigateur et ceux protégés par leur emplacement en dehors de public/ | Constatation que les fichiers placés dans public/ peuvent être téléchargés directement, même sans déclaration dans les routes. Adoption de la règle consistant à réserver public/ aux seuls fichiers destinés à être exposés publiquement comme les fichiers js ou css |
-| | 6 | | | |
+| | 6 (Defi B) | Mise en place d'un système de messages flash avec les sessions PHP pour afficher une confirmation après l'enregistrement d'un prêt ou le retour d'un équipement. Création des fonctions definir_message() et recuperer_message() dans src/helpers.php, puis affichage du message dans templates/layout.php | Erreur session_start(): Session cannot be started after headers have already been sent due au démarrage tardif de la session. Le message restait également visible à l'écran jusqu'à l'actualisation de la page | Déplacement de session_start() au début de public/index.php, avant toute sortie. Utilisation de unset() pour supprimer le message après sa récupération et ajout d'un JavaScript pour le faire disparaître automatiquement après 3 secondes |
 
 ### Questions posées par le TP
 
@@ -128,7 +128,8 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+|Warning: preg_match(): No ending delimiter '/' found in ...\src\router.php on line 9 | Les routes ont été écrites sous forme /equipements/{id}, mais le routeur attendait des motifs réguliers avec des délimiteurs (#...#) | Transformation automatique de {id} en ([0-9]+) et ajout des délimiteurs # lors de la construction du motif régulier | Vérifier que chaque expression régulière possède un délimiteur ouvrant et fermant |
+| Warning: session_start(): Session cannot be started after headers have already been sent in ...\public\index.php on line 15 | session_start() a été placé après le chargement de routes.php, qui produisait déjà une sortie ou après un autre envoi de contenu | Déplacement de session_start() au tout début de public/index.php, immédiatement après <?php et avant les inclusions et tout affichage | Toujours démarrer la session avant toute sortie HTML ou PHP et vérifier l'absence d'espaces avant <?php
 
 ---
 

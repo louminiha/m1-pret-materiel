@@ -8,7 +8,7 @@
 | **Durée réelle** |  |
 | **Dépôt public** | https://github.com/louminiha/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
-| **Dernier commit** | |
+| **Dernier commit** |`Refactor project structure: centralize configuration, implement unique entry point, and enhance database connection handling` |
 | **Système et version de PHP** |`Windows 11 - PHP 8.4.29`   |
 
 ---
@@ -35,7 +35,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| 08:45| 1 | Création du point d'entrée unique public/index.php, observation des informations de la requête HTTP, création de chemin_courant() dans src/helpers.php, centralisation des constantes dans src/config.php et déplacement de la connexion PDO vers src/db.php | Compréhension de la différence entre le chemin avec et sans slash final, ainsi que de la gestion d'une connexion PDO unique | Utilisation de rtrim() pour supprimer le slash final, de parse_url() pour isoler le chemin et de static $pdo pour réutiliser la même connexion. Configuration de public/ comme racine du serveur |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -46,7 +46,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 1 : quelle différence de comportement entre `/equipements` et `/equipements/` avant et après `rtrim` ? Pourquoi `public/` est-il passé en racine du serveur plutôt que `seance-03/` ?**
 
-> Réponse :
+> Réponse : Avant l'utilisation de rtrim, `/equipements` et `/equipements/` étaient considérés comme deux chemins différents, car le second contenait un / supplémentaire à la fin. Avec rtrim, ce slash final est supprimé, ce qui permet de traiter les deux URL de la même manière. `public` est passé en racine du serveur plutôt que `seance-03/` pour qu'il soit le point d'entrée accessible depuis le navigateur
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 

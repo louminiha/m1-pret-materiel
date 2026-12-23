@@ -26,7 +26,9 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | Notions de sécurité d'un serveur web | ☐ | ☐ | ☒ | ☐ |
 
 Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez repérés à la fin du TP précédent.
-
+  1. Chaque page PHP mélange encore le SQL, le traitement POST/GET, les validations et le HTML. Cette organisation rend les fichiers plus longs et leurs responsabilités difficiles à tester séparément.
+  2. Les requêtes préparées et les valeurs d'état comme `Disponible` et `Prêté` sont répétées dans plusieurs pages. Ces règles pourraient être centralisées dans des fonctions ou une petite couche d'accès aux données.
+  3. Les en-têtes HTML, les scripts et les liens importants restent répétés ou codés en dur dans plusieurs fichiers. 
 ---
 
 ## 2. Journal des étapes

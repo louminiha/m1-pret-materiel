@@ -37,7 +37,12 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 |---|---|---|---|---|
 | 08:45| 1 | Création du point d'entrée unique public/index.php, observation des informations de la requête HTTP, création de chemin_courant() dans src/helpers.php, centralisation des constantes dans src/config.php et déplacement de la connexion PDO vers src/db.php | Compréhension de la différence entre le chemin avec et sans slash final, ainsi que de la gestion d'une connexion PDO unique | Utilisation de rtrim() pour supprimer le slash final, de parse_url() pour isoler le chemin et de static $pdo pour réutiliser la même connexion. Configuration de public/ comme racine du serveur |
 | | 2 | Création de la table des routes dans src/routes.php, création du routeur repartir() dans src/router.php et ajout des actions provisoires dans src/actions.php. Test des routes / et /equipements, /equipements/3, /equipements/abc, /prets/nouveau | Erreur fatale Call to undefined function action_liste() lors de l'accès à /equipements, car le fichier contenant les actions n'était pas inclus | Ajout de require_once pour charger actions.php dans public/index.php. Vérification du fonctionnement des routes et distinction entre les erreurs 404 et 405 |
-| | 3 | | | |
+| | 3.1 | 	Création des fonctions utilitaires dans src/helpers.php (e(), classe_etat(), url(), vue(), rediriger(), erreur()) | Compréhension du mécanisme de capture du contenu d'un gabarit et de son intégration dans la mise en page commune | Utilisation de extract(), ob_start() et ob_get_clean() pour récupérer le contenu dans $contenu avant de l'insérer dans layout.php |
+| | 3.2 | Création des six fonctions d'action dans src/actions.php et migration des traitements des pages vers ces fonctions | Séparation du traitement PHP et de l'affichage HTML |Déplacement des traitements dans les fonctions d'action et transmission des données aux gabarits |
+| | 3.3 | Création de templates/layout.php et des gabarits correspondant aux différentes pages. Migration des elements des pages de liste et de detail | Adaptation des liens et des variables à la nouvelle organisation des fichiers | Utilisation de url() pour construire les liens et de vue() pour afficher les pages dans la mise en page commune |
+| | 3.4 | Migration du formulaire de prêt et de son traitement, puis mise en place de la route POST pour le retour d'un prêt | Conservation des validations et réaffichage des valeurs saisies en cas d'erreur | Transmission des valeurs et des messages d'erreur au gabarit, puis redirection après une opération réussie |
+| | 3.5 | Centralisation de la gestion des erreurs HTTP et vérification des routes, notamment lorsque l'on essaie de voir un equipement qui n'existe pas | Gestion des erreurs 404 et affichage des messages dans la mise en page commune | affichage des messages dans la mise en page commune.	Utilisation de erreur($code, $message) pour définir le code HTTP et afficher templates/erreur.php |
+| | 3.6 | Modification de init.php pour utiliser le config et le db  et du dossier inc/. Vérification finale de l'application | | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -52,15 +57,15 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 > Réponse : L'opérateur `...` permet de décomposer un tableau en plusieurs arguments lors de l'appel d'une fonction. Dans $action(...array_map('intval', $trouve)), il permet donc de transmettre les paramètres trouvés dans l'URL à l'action. La différence entre 404 et 405 est que :
 - 404 (Not Found) : aucune route ne correspond au chemin demandé.
-- 405 (Method Not Allowed) : le chemin existe, mais la méthode HTTP utilisée (GET, POST...) n'est pas autorisée pour cette route.
+- 405 (Method Not Allowed) : le chemin existe, mais la méthode HTTP utilisée (GET, POST...) n'est pas autorisée pour cette route. La conversion avec intval permet de transformer les paramètres récupérés depuis l'URL en entiers avant de les transmettre aux fonctions. Cela évite de manipuler directement des chaînes de caractères et garantit que les identifiants sont bien traités comme des nombres.
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
-> Réponse :
+> Réponse : actuellement seul le fichier index.php (dans le dossier /public) qui va être accessible depuis le navigateur, ca va servir de point d'entrée unique . Les anciennes pages repetaient la structure HTML, la navigation, les layouts et les scripts, maintenant ces elements sont tous dans layout.php, la connexion a la bdd et les fonctions d'affichage sont centralises dans src/db.php et src/helpers.php, tandis que les fonctions de traitement et de validation sont separes dans des gabarits dans src/actions.php
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
-> Réponse :
+> Réponse : 
 
 ---
 

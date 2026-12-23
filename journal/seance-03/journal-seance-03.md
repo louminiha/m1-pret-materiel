@@ -5,10 +5,10 @@
 | **Numéro ETU** | ETU003224 |
 | **Nom et prénom** | RAZANAKOTO Miharisoa Hasimanitriniaina |
 | **Date** | 23/12/2026 |
-| **Durée réelle** |  |
+| **Durée réelle** | 2h 45 min |
 | **Dépôt public** | https://github.com/louminiha/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
-| **Dernier commit** |`Implement flash message system for loan actions: add session handling, define message functions, and update layout for user feedback` |
+| **Dernier commit** |`Complete and refine session 3 journal` |
 | **Système et version de PHP** |`Windows 11 - PHP 8.4.29`   |
 
 ---
@@ -36,16 +36,16 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 08:45| 1 | Création du point d'entrée unique public/index.php, observation des informations de la requête HTTP, création de chemin_courant() dans src/helpers.php, centralisation des constantes dans src/config.php et déplacement de la connexion PDO vers src/db.php | Compréhension de la différence entre le chemin avec et sans slash final, ainsi que de la gestion d'une connexion PDO unique | Utilisation de rtrim() pour supprimer le slash final, de parse_url() pour isoler le chemin et de static $pdo pour réutiliser la même connexion. Configuration de public/ comme racine du serveur |
-| | 2 | Création de la table des routes dans src/routes.php, création du routeur repartir() dans src/router.php et ajout des actions provisoires dans src/actions.php. Test des routes / et /equipements, /equipements/3, /equipements/abc, /prets/nouveau | Erreur fatale Call to undefined function action_liste() lors de l'accès à /equipements, car le fichier contenant les actions n'était pas inclus | Ajout de require_once pour charger actions.php dans public/index.php. Vérification du fonctionnement des routes et distinction entre les erreurs 404 et 405 |
-| | 3.1 | 	Création des fonctions utilitaires dans src/helpers.php (e(), classe_etat(), url(), vue(), rediriger(), erreur()) | Compréhension du mécanisme de capture du contenu d'un gabarit et de son intégration dans la mise en page commune | Utilisation de extract(), ob_start() et ob_get_clean() pour récupérer le contenu dans $contenu avant de l'insérer dans layout.php |
-| | 3.2 | Création des six fonctions d'action dans src/actions.php et migration des traitements des pages vers ces fonctions | Séparation du traitement PHP et de l'affichage HTML |Déplacement des traitements dans les fonctions d'action et transmission des données aux gabarits |
-| | 3.3 | Création de templates/layout.php et des gabarits correspondant aux différentes pages. Migration des elements des pages de liste et de detail | Adaptation des liens et des variables à la nouvelle organisation des fichiers | Utilisation de url() pour construire les liens et de vue() pour afficher les pages dans la mise en page commune |
-| | 3.4 | Migration du formulaire de prêt et de son traitement, puis mise en place de la route POST pour le retour d'un prêt | Conservation des validations et réaffichage des valeurs saisies en cas d'erreur | Transmission des valeurs et des messages d'erreur au gabarit, puis redirection après une opération réussie |
-| | 3.5 | Centralisation de la gestion des erreurs HTTP et vérification des routes, notamment lorsque l'on essaie de voir un equipement qui n'existe pas | Gestion des erreurs 404 et affichage des messages dans la mise en page commune | affichage des messages dans la mise en page commune.	Utilisation de erreur($code, $message) pour définir le code HTTP et afficher templates/erreur.php |
-| | 3.6 | Modification de init.php pour utiliser le config et le db  et du dossier inc/. Vérification finale de l'application | | |
-| | 4 | Réalisation des tests du routeur avec curl.exe -i pour vérifier les méthodes HTTP, les routes dynamiques, les paramètres GET et les codes de réponse. Vérification des cas d'erreur (équipement inexistant, identifiant invalide et route non autorisée) | | |
-| | 5 | Réalisation de l'expérience d'exposition de la base de données SQLite en déplaçant temporairement data/pret.sqlite dans public/, puis test de son accès depuis le navigateur. Vérification de l'inaccessibilité des fichiers internes (src/, templates) lorsqu'ils sont situés en dehors de la racine publique. | Compréhension de la différence entre les fichiers accessibles directement depuis le navigateur et ceux protégés par leur emplacement en dehors de public/ | Constatation que les fichiers placés dans public/ peuvent être téléchargés directement, même sans déclaration dans les routes. Adoption de la règle consistant à réserver public/ aux seuls fichiers destinés à être exposés publiquement comme les fichiers js ou css |
-| | 6 (Defi B) | Mise en place d'un système de messages flash avec les sessions PHP pour afficher une confirmation après l'enregistrement d'un prêt ou le retour d'un équipement. Création des fonctions definir_message() et recuperer_message() dans src/helpers.php, puis affichage du message dans templates/layout.php | Erreur session_start(): Session cannot be started after headers have already been sent due au démarrage tardif de la session. Le message restait également visible à l'écran jusqu'à l'actualisation de la page | Déplacement de session_start() au début de public/index.php, avant toute sortie. Utilisation de unset() pour supprimer le message après sa récupération et ajout d'un JavaScript pour le faire disparaître automatiquement après 3 secondes |
+| 09:10 | 2 | Création de la table des routes dans src/routes.php, création du routeur repartir() dans src/router.php et ajout des actions provisoires dans src/actions.php. Test des routes / et /equipements, /equipements/3, /equipements/abc, /prets/nouveau | Erreur fatale Call to undefined function action_liste() lors de l'accès à /equipements, car le fichier contenant les actions n'était pas inclus | Ajout de require_once pour charger actions.php dans public/index.php. Vérification du fonctionnement des routes et distinction entre les erreurs 404 et 405 |
+| 09:30 | 3.1 | 	Création des fonctions utilitaires dans src/helpers.php (e(), classe_etat(), url(), vue(), rediriger(), erreur()) | Compréhension du mécanisme de capture du contenu d'un gabarit et de son intégration dans la mise en page commune | Utilisation de extract(), ob_start() et ob_get_clean() pour récupérer le contenu dans $contenu avant de l'insérer dans layout.php |
+| 10:10 | 3.2 | Création des six fonctions d'action dans src/actions.php et migration des traitements des pages vers ces fonctions | Séparation du traitement PHP et de l'affichage HTML |Déplacement des traitements dans les fonctions d'action et transmission des données aux gabarits |
+| 10:23 | 3.3 | Création de templates/layout.php et des gabarits correspondant aux différentes pages. Migration des elements des pages de liste et de detail | Adaptation des liens et des variables à la nouvelle organisation des fichiers | Utilisation de url() pour construire les liens et de vue() pour afficher les pages dans la mise en page commune |
+| 10:30 | 3.4 | Migration du formulaire de prêt et de son traitement, puis mise en place de la route POST pour le retour d'un prêt | Conservation des validations et réaffichage des valeurs saisies en cas d'erreur | Transmission des valeurs et des messages d'erreur au gabarit, puis redirection après une opération réussie |
+| 10:40 | 3.5 | Centralisation de la gestion des erreurs HTTP et vérification des routes, notamment lorsque l'on essaie de voir un equipement qui n'existe pas | Gestion des erreurs 404 et affichage des messages dans la mise en page commune | affichage des messages dans la mise en page commune.	Utilisation de erreur($code, $message) pour définir le code HTTP et afficher templates/erreur.php |
+| 10:45 | 3.6 | Modification de init.php pour utiliser le config et le db  et du dossier inc/. Vérification finale de l'application | | |
+| 10:50 | 4 | Réalisation des tests du routeur avec curl.exe -i pour vérifier les méthodes HTTP, les routes dynamiques, les paramètres GET et les codes de réponse. Vérification des cas d'erreur (équipement inexistant, identifiant invalide et route non autorisée) | | |
+| 11:15 | 5 | Réalisation de l'expérience d'exposition de la base de données SQLite en déplaçant temporairement data/pret.sqlite dans public/, puis test de son accès depuis le navigateur. Vérification de l'inaccessibilité des fichiers internes (src/, templates) lorsqu'ils sont situés en dehors de la racine publique. | Compréhension de la différence entre les fichiers accessibles directement depuis le navigateur et ceux protégés par leur emplacement en dehors de public/ | Constatation que les fichiers placés dans public/ peuvent être téléchargés directement, même sans déclaration dans les routes. Adoption de la règle consistant à réserver public/ aux seuls fichiers destinés à être exposés publiquement comme les fichiers js ou css |
+| 11:30 | 6 (Defi B) | Mise en place d'un système de messages flash avec les sessions PHP pour afficher une confirmation après l'enregistrement d'un prêt ou le retour d'un équipement. Création des fonctions definir_message() et recuperer_message() dans src/helpers.php, puis affichage du message dans templates/layout.php | Erreur session_start(): Session cannot be started after headers have already been sent due au démarrage tardif de la session. Le message restait également visible à l'écran jusqu'à l'actualisation de la page | Déplacement de session_start() au début de public/index.php, avant toute sortie. Utilisation de unset() pour supprimer le message après sa récupération et ajout d'un JavaScript pour le faire disparaître automatiquement après 3 secondes |
 
 ### Questions posées par le TP
 
@@ -135,10 +135,11 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-03/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : B : message de confirmation 
+- **Démarche suivie** : 
+> definition des 2 fonctions dans le `helpers.php` definir_message() pour initialiser la session et recuperer_message() pour recuperer le message pour ensuite detruire la session, on le met ensuite dans la vue du layout (après redirection) puis on utilise un code js afin de faire en sorte que le message s'efface apres 3 seconde
+- **Résultat** (captures dans `journal/seance-03/captures/`) : Après l'enregistrement d'un prêt ou le retour d'un équipement, un message de confirmation s'affiche sur la page de destination. Il disparaît automatiquement après 3 secondes et ne réapparaît pas lors d'une nouvelle requête.
+- **Limites constatées** : Le mécanisme nécessite une session PHP active et doit être exécuté avant tout envoi de contenu HTML. Le message est supprimé côté serveur dès sa récupération, mais sa disparition visuelle nécessite JavaScript. Sans JavaScript, il reste affiché jusqu'à l'actualisation ou au changement de page.
 
 ---
 
@@ -146,51 +147,52 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Définissez le point d'entrée unique et indiquez le problème de la séance 2 qu'il résout**
 
-> 
+> Le point d'entrée unique est un seul fichier, ici public/index.php, par lequel passent toutes les requêtes de l'application. Il permet de centraliser le chargement des fichiers nécessaires et la gestion des routes. Il résout le problème de la séance 2 où chaque page PHP était accessible directement et gérait elle-même ses traitements, ce qui entraînait une duplication du code et rendait l'application plus difficile à maintenir.
 
 **2. Pourquoi `public/` est-il le seul dossier exposé par le serveur ?**
 
-> 
+> Le dossier public/ est le seul exposé par le serveur pour des raisons de sécurité. Il contient uniquement les fichiers qui doivent être accessibles depuis le navigateur, comme index.php, les fichiers CSS et js. Les autres dossiers restent en dehors de l'accès direct afin de protéger le code source, la configuration et la base de données, les mdp ou autres contre les accès non autorisés
 
 **3. Que contient `$_SERVER['REQUEST_URI']` et comment isole-t-on le chemin ?**
 
-> 
+> $_SERVER['REQUEST_URI'] contient l'URI demandée par le navigateur, c'est-à-dire le chemin de la page avec éventuellement ses paramètres GET (exemple : /equipements/detail?id=5). Pour isoler uniquement le chemin, on utilise parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), ce qui permet de récupérer /equipements/detail sans les paramètres de l'URL
 
 **4. Quelle différence entre une erreur 404 et une erreur 405 ?**
 
-> 
+> 404 : page introuvable donc aucun chemin definit dans la route n'est associé à l'url demandé, et 405 : methode non autorisée, l'url est définit dans la route mais la méthode HTTP n'est pas valide
 
 **5. Quel est le rôle de `ob_start()` et `ob_get_clean()` dans la fonction `vue()` ?**
 
-> 
+> ob_start() démarre la mise en mémoire tampon de sortie : le HTML généré par le fichier de vue est stocké au lieu d'être affiché directement. ob_get_clean() récupère ce contenu sous forme de chaîne de caractères, puis vide et ferme le tampon. Cela permet à la fonction vue() de récupérer le HTML de la vue pour l'afficher au bon endroit dans le layout
 
 **6. Deux défauts de l'organisation actuelle (fonctions globales, SQL dans les actions...)**
 
-> 
+> 1. Les fonctions globales peuvent créer des conflits de noms et rendre le code difficile à organiser et à maintenir.
+2. Le SQL directement dans les actions mélange la logique métier et l'accès aux données, ce qui rend le code moins réutilisable et plus difficile à tester.
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
+- **Une notion maintenant claire** : Le fonctionnement du routeur et la séparation entre les URL, les actions et les vues.
+- **Une notion encore floue** :Le fonctionnement du tampon de sortie avec ob_start() et ob_get_clean()
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Part du travail assistée par l'IA** (estimation en %) : 30 
 - **Trois limites de mon code actuel (pour la séance 4)** :
-  1.
-  2.
-  3.
-- **Question à poser en début de séance 4** :
+  1. Les fonctions sont globales et peuvent entraîner des conflits de noms.
+  2. Les requêtes SQL sont directement écrites dans les actions, ce qui mélange les responsabilités.
+  3. La séparation entre la logique métier et l'accès aux données peut encore être améliorée.
+- **Question à poser en début de séance 4** :Comment organiser le code pour mieux séparer les responsabilités entre les actions, les fonctions et l'accès à la base de données ?
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | ☐ |
-| Écrire une expression régulière simple | ☐ | ☐ | ☐ | ☐ |
-| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☐ | ☐ |
-| Notions de sécurité d'un serveur web | ☐ | ☐ | ☐ | ☐ |
+| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | ☒ |
+| Écrire une expression régulière simple | ☐ | ☐ | ☒ | ☐ |
+| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | ☒ |
+| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☒ | ☐ |
+| Notions de sécurité d'un serveur web | ☐ | ☐ | ☒ | ☐ |
 
 ---
 

@@ -28,7 +28,7 @@ function url(string $chemin = ''): string
         return '/';
     }
 
-    return '/' . ltrim($chemin, '/');
+    return rtrim((string) $chemin, '/') ?: '/';
 }
 
 function vue(string $gabarit, array $donnees = [], string $titre = ''): void

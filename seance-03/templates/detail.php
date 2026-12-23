@@ -28,18 +28,20 @@
             <?php foreach ($prets as $pret): ?>
                 <li class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-2">
                     <span>
+                        <?= e($pret['id']) ?> -
                         <?= e($pret['emprunteur']) ?> · <?= e($pret['date_sortie']) ?> →
                         <?= e($pret['date_retour_prevue']) ?>
-                    </span>
-                    <?php if ($pret['date_retour_effective'] === null): ?>
-                        <span class="badge text-bg-warning">Prêt en cours</span>
+                    
+                        <?php if ($pret['date_retour_effective'] === null): ?>
+                            <span class="badge text-bg-warning">Prêt en cours</span>
+                        </span>
                         <form action="<?= e(url('/prets/' . (int) $pret['id'] . '/retour')) ?>" method="POST">
                             <button type="submit" class="btn btn-outline-success btn-sm">
                                 Enregistrer le retour
                             </button>
                         </form>
                     <?php else: ?>
-                        <span class="badge text-bg-success">
+                        <span class="badge text-bg-success ms-2">
                             Retourné le <?= e($pret['date_retour_effective']) ?>
                         </span>
                     <?php endif; ?>

@@ -8,7 +8,7 @@
 | **Durée réelle** |  |
 | **Dépôt public** | https://github.com/louminiha/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
-| **Dernier commit** |`Implement routing and action handling: add routes for new actions, enhance router functionality, and create return handling logic` |
+| **Dernier commit** |`test des APIs de la partie 4 avec curl` |
 | **Système et version de PHP** |`Windows 11 - PHP 8.4.29`   |
 
 ---
@@ -43,7 +43,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | | 3.4 | Migration du formulaire de prêt et de son traitement, puis mise en place de la route POST pour le retour d'un prêt | Conservation des validations et réaffichage des valeurs saisies en cas d'erreur | Transmission des valeurs et des messages d'erreur au gabarit, puis redirection après une opération réussie |
 | | 3.5 | Centralisation de la gestion des erreurs HTTP et vérification des routes, notamment lorsque l'on essaie de voir un equipement qui n'existe pas | Gestion des erreurs 404 et affichage des messages dans la mise en page commune | affichage des messages dans la mise en page commune.	Utilisation de erreur($code, $message) pour définir le code HTTP et afficher templates/erreur.php |
 | | 3.6 | Modification de init.php pour utiliser le config et le db  et du dossier inc/. Vérification finale de l'application | | |
-| | 4 | | | |
+| | 4 | Réalisation des tests du routeur avec curl.exe -i pour vérifier les méthodes HTTP, les routes dynamiques, les paramètres GET et les codes de réponse. Vérification des cas d'erreur (équipement inexistant, identifiant invalide et route non autorisée) | | |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -73,15 +73,15 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `GET /` | | |
-| `GET /equipements/` | | |
-| `GET /equipements/3?q=x` | | |
-| `GET /equipements/999` | | |
-| `GET /equipements/abc` | | |
-| `POST /equipements` | | |
-| `GET /prets/3/retour` | | |
-| `POST /prets/3/retour` (prêt déjà rendu) | | |
-| `GET /index.php` | | |
+| `GET /` | `code http : 200 - Content-type: text/html` | oui |
+| `GET /equipements/` | `HTTP/1.1 200 OK - Content-type: text/html; charset=UTF-8` | oui |
+| `GET /equipements/3?q=x` | `HTTP/1.1 200 OK - Content-type: text/html` | oui, le parametre q=x est ignoré et seul le parametre qu'on utilise est 3|
+| `GET /equipements/999` | `HTTP/1.1 404 Not Found - Content-type: text/html` | oui, le produit est introuvable donc ca fait erreur 404 et ca affiche la page d'erreur |
+| `GET /equipements/abc` | `HTTP/1.1 404 Not Found - Content-type: text/html` | oui, vu que ce n'est meme pas un identifiant ca affiche une erreur 404 (introuvable) |
+| `POST /equipements` | `HTTP/1.1 405 Method Not Allowed` | oui, vu que l'endpoint qui pointe sur cet url est enregistré en tant que methode GET et non POST|
+| `GET /prets/3/retour` | `HTTP/1.1 405 Method Not Allowed` |oui, vu que l'endpoint qui pointe sur cet url est enregistré en tant que methode GET et non POST |
+| `POST /prets/3/retour` (prêt déjà rendu) | `HTTP/1.1 303 See Other - Location: /equipements/3` donc redirection après traitement du POST vers `/equipements/3` | oui vu que le retour a ete deja enregistre|
+| `GET /index.php` | `HTTP/1.1 404 Not Found` | oui, c normal vu que la route n'a pas ete déclaré|
 
 ---
 
@@ -110,13 +110,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : Partie 3 – Niveau 2 (migration de l'application)
+- **Essai seul avant le prompt (durée, résultat)** : Tentative de création de la fonction vue(), avec des difficultés concernant la capture du contenu et son intégration dans le layout
+- **Prompt envoyé** : vue($gabarit, $donnees, $titre) exécute le gabarit avec les données reçues, capture son affichage, puis l'insère dans layout.php. Elle utilise extract, ob_start et ob_get_clean
+- **Réponse retenue (résumé)** : Proposition d'une implémentation de vue() utilisant extract(), ob_start(), ob_get_clean() et require
+- **Réponse rejetée ou modifiée, avec la raison** : Aucune
+- **Vérification effectuée (documentation, test, relecture du code)** : Adaptation de la signature et du chemin des gabarits pour correspondre à l'organisation réelle du projet, relecture du code pour vérifier le rôle des fonctions et l'ordre d'exécution
+- **Apprentissage (une phrase, avec vos mots)** : J'ai compris comment séparer le traitement PHP de l'affichage HTML et intégrer plusieurs gabarits dans une mise en page commune
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 

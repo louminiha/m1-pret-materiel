@@ -8,7 +8,7 @@
 | **Durée réelle** |  |
 | **Dépôt public** | https://github.com/louminiha/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
-| **Dernier commit** |`Refactor project structure: centralize configuration, implement unique entry point, and enhance database connection handling` |
+| **Dernier commit** |`Implement routing and action handling: add routes for new actions, enhance router functionality, and create return handling logic` |
 | **Système et version de PHP** |`Windows 11 - PHP 8.4.29`   |
 
 ---
@@ -36,7 +36,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 08:45| 1 | Création du point d'entrée unique public/index.php, observation des informations de la requête HTTP, création de chemin_courant() dans src/helpers.php, centralisation des constantes dans src/config.php et déplacement de la connexion PDO vers src/db.php | Compréhension de la différence entre le chemin avec et sans slash final, ainsi que de la gestion d'une connexion PDO unique | Utilisation de rtrim() pour supprimer le slash final, de parse_url() pour isoler le chemin et de static $pdo pour réutiliser la même connexion. Configuration de public/ comme racine du serveur |
-| | 2 | | | |
+| | 2 | Création de la table des routes dans src/routes.php, création du routeur repartir() dans src/router.php et ajout des actions provisoires dans src/actions.php. Test des routes / et /equipements, /equipements/3, /equipements/abc, /prets/nouveau | Erreur fatale Call to undefined function action_liste() lors de l'accès à /equipements, car le fichier contenant les actions n'était pas inclus | Ajout de require_once pour charger actions.php dans public/index.php. Vérification du fonctionnement des routes et distinction entre les erreurs 404 et 405 |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -50,7 +50,9 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
-> Réponse :
+> Réponse : L'opérateur `...` permet de décomposer un tableau en plusieurs arguments lors de l'appel d'une fonction. Dans $action(...array_map('intval', $trouve)), il permet donc de transmettre les paramètres trouvés dans l'URL à l'action. La différence entre 404 et 405 est que :
+- 404 (Not Found) : aucune route ne correspond au chemin demandé.
+- 405 (Method Not Allowed) : le chemin existe, mais la méthode HTTP utilisée (GET, POST...) n'est pas autorisée pour cette route.
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
@@ -93,13 +95,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : Partie 2 · Niveau 1, guidé : le routeur
+- **Essai seul avant le prompt (durée, résultat)** : Environ 5 minutes. J'ai testé la route /equipements, mais une erreur fatale est apparue : PHP ne trouvait pas la fonction action_liste()
+- **Prompt envoyé** :Pourquoi ai-je une erreur Call to undefined function action_liste() alors que la route /equipements est bien reconnue
+- **Réponse retenue (résumé)** : Le fichier actions.php contenant les fonctions provisoires n'était pas inclus dans public/index.php. Il fallait ajouter un require_once avant l'appel à repartir()
+- **Réponse rejetée ou modifiée, avec la raison** : Aucune réponse rejetée. J'ai adapté le code proposé en fonction de l'organisation réelle de mon projet.
+- **Vérification effectuée (documentation, test, relecture du code)** : Vérification de la présence de action_liste() dans src/actions.php, puis ajout de son inclusion et nouveau test de /equipements.
+- **Apprentissage (une phrase, avec vos mots)** : Une fonction doit être déclarée et son fichier inclus avant de pouvoir être appelée ; reconnaître une route ne signifie pas que son action est automatiquement disponible.
 
 ### Échange n° 2
 

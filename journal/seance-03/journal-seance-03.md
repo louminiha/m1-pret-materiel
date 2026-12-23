@@ -8,7 +8,7 @@
 | **Durée réelle** |  |
 | **Dépôt public** | https://github.com/louminiha/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
-| **Dernier commit** |`test des APIs de la partie 4 avec curl` |
+| **Dernier commit** |`Update session journal: enhance error handling, clarify database exposure risks, and reinforce architecture rules for sensitive files` |
 | **Système et version de PHP** |`Windows 11 - PHP 8.4.29`   |
 
 ---
@@ -44,7 +44,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | | 3.5 | Centralisation de la gestion des erreurs HTTP et vérification des routes, notamment lorsque l'on essaie de voir un equipement qui n'existe pas | Gestion des erreurs 404 et affichage des messages dans la mise en page commune | affichage des messages dans la mise en page commune.	Utilisation de erreur($code, $message) pour définir le code HTTP et afficher templates/erreur.php |
 | | 3.6 | Modification de init.php pour utiliser le config et le db  et du dossier inc/. Vérification finale de l'application | | |
 | | 4 | Réalisation des tests du routeur avec curl.exe -i pour vérifier les méthodes HTTP, les routes dynamiques, les paramètres GET et les codes de réponse. Vérification des cas d'erreur (équipement inexistant, identifiant invalide et route non autorisée) | | |
-| | 5 | | | |
+| | 5 | Réalisation de l'expérience d'exposition de la base de données SQLite en déplaçant temporairement data/pret.sqlite dans public/, puis test de son accès depuis le navigateur. Vérification de l'inaccessibilité des fichiers internes (src/, templates) lorsqu'ils sont situés en dehors de la racine publique. | Compréhension de la différence entre les fichiers accessibles directement depuis le navigateur et ceux protégés par leur emplacement en dehors de public/ | Constatation que les fichiers placés dans public/ peuvent être téléchargés directement, même sans déclaration dans les routes. Adoption de la règle consistant à réserver public/ aux seuls fichiers destinés à être exposés publiquement comme les fichiers js ou css |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -65,7 +65,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
-> Réponse : 
+> Réponse : Les fichiers sensibles, tels que les fichiers de configuration, les mots de passe et les bases de données, doivent être stockés en dehors du dossier public/ afin d'empêcher leur accès direct depuis le navigateur. Le dossier public/ doit uniquement contenir les fichiers destinés à être accessibles publiquement.
 
 ---
 
@@ -87,10 +87,10 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 ## 4. Expérience de la partie 5 : exposer la base
 
-- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** :
-- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** :
-- **Explication du risque** :
-- **Règle d'architecture retenue** :
+- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** : adresse introuvable, vu que de 1 on ne l'a pas declaré dans les routes et que de 2 le fichier est dans le dossier `data`
+- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** :  pour `/src/db.php` et `/templates/layout.php` les 2 affichent toutes erreur 404 vu que ici le dossier exposé est le dossier `public` donc rien à voir avec `src` et `templates` pour le `/data/pret.sqlite` : le fichier pret.sqlite a été téléchargé directement depuis le navigateur. 
+- **Explication du risque** : Cela montre que les fichiers placés dans le dossier public/ sont accessibles publiquement. Cette organisation présente un risque de sécurité, car un utilisateur pourrait télécharger directement la base de données et accéder à son contenu.
+- **Règle d'architecture retenue** : Le dossier public/ doit uniquement contenir les fichiers destinés à être accessibles depuis le navigateur, notamment le point d'entrée index.php, les fichiers CSS, JavaScript et les images. Les fichiers sensibles ou internes à l'application, comme la bdd, les fichiers de configuration, les fonctions PHP et les gabarits, doivent rester en dehors de ce dossier afin d'empecher leur accès direct depuis le navigateur.
 
 ---
 

@@ -8,7 +8,7 @@
 | **Durée réelle** | |
 | **Dépôt public** | https://github.com/louminiha/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-04/journal-seance-04.md` |
-| **Dernier commit** |`init` |
+| **Dernier commit** |`init seance-04` |
 | **Système et version de PHP** |`Windows 11 - PHP 8.4.29`   |
 
 ---

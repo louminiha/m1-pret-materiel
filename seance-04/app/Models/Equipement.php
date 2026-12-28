@@ -3,23 +3,28 @@
 namespace App\Models;
 
 use App\Core\Database;
-
+use PDO;
 class Equipement
 {
-    public static function trouver(int $id): array|false
+    protected PDO $pdo;
+
+    public function __construct()
     {
-        $stmt = Database::connexion()->prepare('SELECT * FROM equipements WHERE id = :id');
+        $this->pdo = Database::connexion();
+    }
+    public function trouver(int $id): array|false
+    {
+        $stmt = $this->pdo->prepare('SELECT * FROM equipements WHERE id = :id');
         $stmt->execute([':id' => $id]);
         return $stmt->fetch();
     }
-    public static function tous(string $recherche = '')
+    public  function tous(string $recherche = '')
     {
         $equipements = [];
-        // getter toutes les equipements avec les parametres de recheches like 
         if ($recherche === '') {
-            $equipements = Database::connexion()->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+            $equipements = $this->pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
         } else {
-            $stmt = Database::connexion()->prepare(
+            $stmt = $this->pdo->prepare(
                 'SELECT * FROM equipements
              WHERE reference LIKE :recherche OR designation LIKE :recherche
              ORDER BY reference'
@@ -29,19 +34,20 @@ class Equipement
         }
         return $equipements;
     }
-    public static function disponibles()
+    public  function disponibles()
     {
-        return Database::connexion()->query('SELECT * FROM equipements WHERE etat = "Disponible" ORDER BY reference')->fetchAll();
+        return $this->pdo->query('SELECT * FROM equipements WHERE etat = "Disponible" ORDER BY reference')->fetchAll();
     }
-    public static function estDisponible(int $id)
+    public  function estDisponible(int $id)
     {
-        $stmt = Database::connexion()->prepare('SELECT etat FROM equipements WHERE id = :id');
+        $stmt = $this->pdo->prepare('SELECT etat FROM equipements WHERE id = :id');
         $stmt->execute([':id' => $id]);
         $equipement = $stmt->fetch();
         return $equipement && $equipement['etat'] === 'Disponible';
     }
-    public static function decompte() {
-        $stmt = Database::connexion()->query('SELECT COUNT(*) as total FROM equipements group by etat');
+    public  function decompte()
+    {
+        $stmt = $this->pdo->query('SELECT COUNT(*) as total FROM equipements group by etat');
         $result = $stmt->fetch();
         return $result;
     }

@@ -8,7 +8,7 @@
 | **Durée réelle** | |
 | **Dépôt public** | https://github.com/louminiha/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-04/journal-seance-04.md` |
-| **Dernier commit** |`Refactor Router and autoloading setup; add example script for data retrieval` |
+| **Dernier commit** |`Implement MVC structure with controllers for Equipement and Pret; update routing and views` |
 | **Système et version de PHP** |`Windows 11 - PHP 8.4.29`   |
 
 ---
@@ -35,7 +35,10 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 |---|---|---|---|---|
 | | 1 |Création de la classe Database pour centraliser la connexion à la base SQLite. Mise en place de la propriété statique $pdo pour réutiliser une seule connexion. Création du modèle Equipement avec des méthodes statiques pour récupérer les données depuis la base (trouver(), tous(), disponibles(), etc..) | Compréhension de l'utilisation de static, notamment la différence entre une propriété statique et une propriété d'instance, ainsi que l'utilisation de self:: | Compréhension du fait qu'une méthode statique appartient à la classe et peut être appelée sans créer d'objet. Utilisation de self:: pour accéder aux propriétés et méthodes statiques de la classe |
 | | 2 | Mise en place du chargement automatique des classes avec l'autoloader. Configuration des espaces de noms et vérification de la correspondance entre les noms des classes et l'organisation des fichiers. Test du chargement automatique en utilisant le modèle Equipement depuis un script temporaire essai.php | Compréhension du fonctionnement de l'autoloader et du lien entre le namespace, le nom de la classe et le chemin du fichier | Vérification de la configuration de l'autoload et respect de la correspondance entre les espaces de noms, les dossiers et les noms des fichiers |
-| | 3 | | | |
+| | 3.1 | Création de la classe Request pour centraliser la récupération et le nettoyage des données des requêtes HTTP. Création de la classe de base Controller avec les méthodes communes vue(), rediriger() et erreur() | Compréhension du rôle de la classe Request et de l'intérêt de regrouper les fonctionnalités communes dans un contrôleur de base | Utilisation de l'héritage pour permettre aux contrôleurs spécialisés de réutiliser les méthodes de Controller et centralisation de la lecture des paramètres HTTP dans Request |
+| | 3.2 | Création du Router pour associer les méthodes HTTP et les chemins aux actions des contrôleurs. Mise en place des routes dynamiques avec {id} et gestion des erreurs 404 et 405 | Erreur de type lors de l'appel de repartir() dans index.php, car les arguments transmis ne correspondaient pas à la signature de la méthode. Difficulté à comprendre la gestion des paramètres capturés et l'instanciation des contrôleurs | Vérification de la signature de repartir() et adaptation de son appel pour transmettre la méthode HTTP, le chemin et la table des routes |
+| | 3.3 | Création des contrôleurs AccueilController, EquipementController et PretController. Déplacement de la logique de traitement des requêtes vers les contrôleurs et utilisation des modèles pour accéder aux données | | |
+| | 3.4 | Déplacement des vues dans app/Views/ et adaptation des chemins d'inclusion. Vérification des routes et comparaison du comportement avec celui de la séance 3 | | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -52,7 +55,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
-> Réponse :
+> Réponse : La méthode `erreur()` du contrôleur de base est publique afin qu' elle puisse être appelée depuis n'importe quelle partie de l'application. Regrouper la validation dans le modèle évite de répéter les mêmes vérifications dans plusieurs contrôleurs
 
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
@@ -90,23 +93,23 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : Partie 3 – Niveau 2, semi-guidé : contrôleurs et routeur
+- **Essai seul avant le prompt (durée, résultat)** : J'ai remarqué que le routeur appelait directement `erreur()` et que ca fonctionnait sans namespace
+- **Prompt envoyé** : Comment le contrôleur peut-il accéder aux helpers ? 
+- **Réponse retenue (résumé)** : Les fonctions déclarées dans un fichier inclus sont accessibles globalement. Depuis un namespace, PHP recherche d'abord une fonction dans le namespace courant, puis dans l'espace global si elle n'existe pas. Le préfixe `\` permet de désigner directement une fonction globale.
+- **Réponse rejetée ou modifiée, avec la raison** : Aucune réponse rejetée.
+- **Vérification effectuée (documentation, test, relecture du code)** : Comparaison des appels `\vue()` dans `Controller.php` et `erreur()` dans `Router.php`.
+- **Apprentissage (une phrase, avec vos mots)** : Le namespace permet d'organiser les classes et les fonctions, mais PHP possède une règle de recherche particulière pour les fonctions qui permet de retrouver automatiquement une fonction globale.
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : Partie 3 – Niveau 2, semi-guidé : contrôleurs et routeur
+- **Essai seul avant le prompt (durée, résultat)** : J'ai essayé de corriger l'appel de `repartir()` dans `index.php`, puis de stocker le contrôleur dans un attribut du routeur pour pouvoir utiliser sa méthode `erreur()`.
+- **Prompt envoyé** : Pourquoi l'attribut `$this->controleur` provoque-t-il une erreur alors qu'une variable `$controleur` est déjà créée ? Peut-on initialiser le contrôleur dans un constructeur ?
+- **Réponse retenue (résumé)** : Une variable locale et un attribut d'objet sont deux éléments différents. Un attribut typé doit être initialisé avant d'être utilisé. Un constructeur permet d'initialiser les attributs, mais il faut également tenir compte du type de contrôleur créé et de la visibilité de ses méthodes.
+- **Réponse rejetée ou modifiée, avec la raison** : La première proposition consistant à instancier directement `Controller` dans le constructeur n'était pas adaptée à mon architecture : la méthode `erreur()` est `protected` et ne peut donc pas être appelée directement depuis le routeur. J'ai retenu qu'il était préférable de conserver le helper global pour gérer les erreurs du routage.
+- **Vérification effectuée (documentation, test, relecture du code)** : Relecture de `Router.php` et `Controller.php`, notamment de la déclaration de l'attribut et de la méthode `erreur()`.
+- **Apprentissage (une phrase, avec vos mots)** : Un constructeur permet d'initialiser les attributs d'une classe, mais il faut aussi respecter les relations entre les classes et les règles de visibilité.
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 

@@ -4,7 +4,8 @@ require_once __DIR__ . '/init.php';
 
 use App\Models\Equipement;
 
-$resultat = Equipement::tous();
+$equipement = new Equipement();
+$resultat = $equipement->tous();
 
 echo '<pre>';
 print_r($resultat);

@@ -36,10 +36,10 @@ function vue(string $gabarit, array $donnees = [], string $titre = ''): void
     extract($donnees, EXTR_SKIP);
 
     ob_start();
-    require RACINE . '/templates/' . $gabarit . '.php';
+    require RACINE . '/app/Views/' . $gabarit . '.php';
     $contenu = ob_get_clean();
 
-    require RACINE . '/templates/layout.php';
+    require RACINE . '/app/Views/layout.php';
 }
 
 function rediriger(string $adresse): void

@@ -8,7 +8,7 @@
 | **Durée réelle** | |
 | **Dépôt public** | https://github.com/louminiha/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-04/journal-seance-04.md` |
-| **Dernier commit** |`init seance-04` |
+| **Dernier commit** |`Add Database and Equipement models for SQLite connection and data retrieval` |
 | **Système et version de PHP** |`Windows 11 - PHP 8.4.29`   |
 
 ---
@@ -19,11 +19,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | ☐ | ☐ |
-| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | ☐ |
-| Écrire un test automatisé simple | ☐ | ☐ | ☐ | ☐ |
-| Expliquer une règle de dépendance entre couches | ☐ | ☐ | ☐ | ☐ |
+| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☒ | ☐ |
+| Utiliser les espaces de noms et le chargement automatique | ☐ | ☒ | ☐ | ☐ |
+| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | ☒ |
+| Écrire un test automatisé simple | ☐ | ☐ | ☒ | ☐ |
+| Expliquer une règle de dépendance entre couches | ☐ | ☐ | ☐ | ☒ |
 
 Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit traiter.
 
@@ -33,7 +33,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| | 1 |Création de la classe Database pour centraliser la connexion à la base SQLite. Mise en place de la propriété statique $pdo pour réutiliser une seule connexion. Création du modèle Equipement avec des méthodes statiques pour récupérer les données depuis la base (trouver(), tous(), disponibles(), etc..) | Compréhension de l'utilisation de static, notamment la différence entre une propriété statique et une propriété d'instance, ainsi que l'utilisation de self:: | Compréhension du fait qu'une méthode statique appartient à la classe et peut être appelée sans créer d'objet. Utilisation de self:: pour accéder aux propriétés et méthodes statiques de la classe |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -44,7 +44,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 1 : que signifie `static` devant une méthode ? Pourquoi la connexion est-elle conservée dans une propriété statique ? Quelle différence entre `self::` et `$this->` ?**
 
-> Réponse :
+> Réponse : static signifie que la méthode ne change pas, donc ce que retourne la fonction n'est pas générique/variable, donc on n'a pas besoin de créer une instance propre pour appeler la fonction, c'est pour cela qu'on conserve la connexion dans une propriété statique, puisque la fonction qui va se connecter à la bdd ne va pas varier, elle reste la même pour chaque tentative de connexion à la base. La difference entre `self::` et `$this->`: `self::` c'est pour aux propriétés et méthodes statiques, qui ne changent pas, `$this->` c'est pour les variables generiques, qui peuvent changer en fonction de l'instance de l'objet qu'on a defini 
 
 **Partie 2 : quand PHP appelle-t-il la fonction du chargeur ? Que se passe-t-il si le nom du fichier ne correspond pas au nom de la classe ?**
 

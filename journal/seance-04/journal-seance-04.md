@@ -8,7 +8,7 @@
 | **Durée réelle** | |
 | **Dépôt public** | https://github.com/louminiha/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-04/journal-seance-04.md` |
-| **Dernier commit** |`Add Database and Equipement models for SQLite connection and data retrieval` |
+| **Dernier commit** |`Refactor Router and autoloading setup; add example script for data retrieval` |
 | **Système et version de PHP** |`Windows 11 - PHP 8.4.29`   |
 
 ---
@@ -34,7 +34,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | | 1 |Création de la classe Database pour centraliser la connexion à la base SQLite. Mise en place de la propriété statique $pdo pour réutiliser une seule connexion. Création du modèle Equipement avec des méthodes statiques pour récupérer les données depuis la base (trouver(), tous(), disponibles(), etc..) | Compréhension de l'utilisation de static, notamment la différence entre une propriété statique et une propriété d'instance, ainsi que l'utilisation de self:: | Compréhension du fait qu'une méthode statique appartient à la classe et peut être appelée sans créer d'objet. Utilisation de self:: pour accéder aux propriétés et méthodes statiques de la classe |
-| | 2 | | | |
+| | 2 | Mise en place du chargement automatique des classes avec l'autoloader. Configuration des espaces de noms et vérification de la correspondance entre les noms des classes et l'organisation des fichiers. Test du chargement automatique en utilisant le modèle Equipement depuis un script temporaire essai.php | Compréhension du fonctionnement de l'autoloader et du lien entre le namespace, le nom de la classe et le chemin du fichier | Vérification de la configuration de l'autoload et respect de la correspondance entre les espaces de noms, les dossiers et les noms des fichiers |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -48,7 +48,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 2 : quand PHP appelle-t-il la fonction du chargeur ? Que se passe-t-il si le nom du fichier ne correspond pas au nom de la classe ?**
 
-> Réponse :
+> Réponse : PHP appelle automatiquement la fonction du chargeur lorsqu'il rencontre une classe qui n'a pas encore été déclarée ou chargée. Le chargeur recherche alors le fichier correspondant au nom de la classe pour l'inclure automatiquement. Si le nom du fichier ne correspond pas au nom de la classe ou au chemin attendu par l'autoload, PHP ne trouvera pas le fichier et la classe ne pourra pas être chargée. Cela provoquera généralement une erreur indiquant que la classe est introuvable (Class not found)
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 

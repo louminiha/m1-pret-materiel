@@ -8,7 +8,7 @@
 | **Durée réelle** | |
 | **Dépôt public** | https://github.com/louminiha/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-05/journal-seance-05.md` |
-| **Dernier commit** |`Update autoloading configuration to use Composer's PSR-4 standard and adjust file inclusions` |
+| **Dernier commit** |`Refactor controllers to remove dependency on base Controller class, update routing to use Flight framework, and enhance input validation for IDs in PretController and EquipementController` |
 | **Système et version de Composer et PHP** | `Windows 11 - PHP 8.2.12 - Composer version 2.9.2`  |
 
 ---
@@ -37,7 +37,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | | 1 | Configuration de l'autoload PSR-4 dans composer.json pour associer App\ au dossier app/, régénération du chargeur avec composer dump-autoload, suppression de app/autoload.php, remplacement des inclusions dans public/index.php, init.php et tests/modeles.php, puis exécution de php tests/modeles.php | Comprendre le fonctionnement de PSR-4 et adapter les chemins d'inclusion selon l'emplacement des fichiers | Configuration de psr-4 et utilisation de require __DIR__ . '/../vendor/autoload.php'; pour centraliser le chargement automatique des classes avec Composer |
-| | 2 | | | |
+| | 2 | Remplacement de l'ancien système de routage par les déclarations Flight::route(), configuration du point d'entrée avec Flight::start(), adaptation des contrôleurs pour utiliser les fonctions d'aide globales, récupération du paramètre de recherche avec Flight::request()->query, puis test des différentes routes (/, /equipements, /equipements/2, /equipements/abc) | Erreur HTTP 500 lors de l'accès aux routes, notamment à cause du type de l'identifiant : Flight transmettait les paramètres d'URL sous forme de chaînes alors que certaines méthodes exigeaient un entier | Diagnostic des erreurs, modification des méthodes detail() et retour() pour recevoir les identifiants sous forme de chaînes, validation avec filter_var() puis conversion en entier avant l'appel aux modèles |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -51,7 +51,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 **Partie 2 : qui crée l'objet contrôleur : votre code ou Flight ? Que se passe-t-il si une méthode de contrôleur déclare un paramètre `int $id` ? Notez le message d'erreur exact et son explication.**
 
-> Réponse :
+> Réponse : C'est Flight qui crée et instancie automatiquement l'objet contrôleur lorsqu'une route fait référence à une méthode de celui-ci. Si cette méthode déclare un paramètre int $id, une erreur TypeError peut se produire, car Flight transmet les paramètres d'URL sous forme de chaînes de caractères (par exemple "4") et non d'entiers. Le type reçu ne correspond donc pas au type strictement attendu par la méthode. Pour résoudre ce problème, il faut recevoir l'identifiant sous forme de chaîne (string $id), le valider avec filter_var($id, FILTER_VALIDATE_INT), puis le convertir en entier avant de l'utiliser
 
 **Partie 4 : quelle conclusion tirez-vous du tableau de comparaison : fonctions prises en charge par le micro-framework, et éléments restant à votre charge ?**
 
@@ -92,13 +92,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : Partie 2 · Niveau 1, guidé : première route Flight 
+- **Essai seul avant le prompt (durée, résultat)** : J’ai essayé de comprendre et de corriger l’erreur HTTP 500 rencontrée lors de l’accès aux routes. Malgré plusieurs vérifications, je n’ai pas immédiatement identifié l’origine du problème
+- **Prompt envoyé** : Qui crée l'objet contrôleur : votre code ou Flight ? Que se passe-t-il si une méthode de contrôleur déclare un paramètre int $id
+- **Réponse retenue (résumé)** : Flight instancie automatiquement le contrôleur et lui transmet les paramètres de la route. Ces paramètres étant des chaînes de caractères, une méthode qui attend directement un entier peut provoquer une erreur TypeError
+- **Réponse rejetée ou modifiée, avec la raison** : J’ai adapté la solution proposée à mon code en modifiant les méthodes detail() et retour() pour recevoir un string $id, puis vérifier sa validité avec filter_var() avant de le convertir en entier
+- **Vérification effectuée (documentation, test, relecture du code)** : J’ai testé les routes /equipements/4 et /equipements/abc, puis exécuté php -l sur les contrôleurs pour vérifier leur syntaxe. La page de détail s’affiche correctement après la correction
+- **Apprentissage (une phrase, avec vos mots)** : J’ai compris que les paramètres récupérés depuis une URL sont transmis sous forme de chaînes de caractères et qu’il faut donc les valider avant de les utiliser comme des entiers
 
 ### Échange n° 2
 

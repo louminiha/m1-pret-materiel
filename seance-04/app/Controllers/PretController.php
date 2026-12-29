@@ -75,10 +75,16 @@ class PretController extends Controller
         }
     }
 
-    public function retour(int $id): void
+    public function retour(string $id): void
     {
+        $idPret = filter_var($id, FILTER_VALIDATE_INT);
+        if ($idPret === false || $idPret < 1) {
+            $this->erreur(404, 'Prêt introuvable.');
+            return;
+        }
+
         try {
-            $idEquipement =  $this->pret->rendre($id);
+            $idEquipement =  $this->pret->rendre($idPret);
             definir_message('Le retour a été enregistré avec succès.');
             rediriger('/equipements/' . $idEquipement);
         } catch (PDOException $exception) {

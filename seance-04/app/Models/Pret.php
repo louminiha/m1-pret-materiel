@@ -8,6 +8,7 @@ use PDO;
 class Pret
 {
     protected PDO $pdo;
+    private int $nbJours = 14;
 
     public function __construct(?PDO $pdo = null)
     {
@@ -79,11 +80,20 @@ class Pret
         if (
             $valeurs['date_sortie'] !== ''
             && $valeurs['date_retour'] !== ''
-            && $valeurs['date_retour'] < $valeurs['date_sortie']
         ) {
-            $erreurs[] = 'La date de retour ne peut pas être antérieure à la date de sortie.';
-        }
+            if ($valeurs['date_retour'] < $valeurs['date_sortie']) {
+                $erreurs[] = 'La date de retour ne peut pas être antérieure à la date de sortie.';
+            } else {
+                $dateSortie = new \DateTime($valeurs['date_sortie']);
+                $dateRetour = new \DateTime($valeurs['date_retour']);
 
+                $duree = $dateSortie->diff($dateRetour)->days;
+
+                if ($duree > $this->nbJours) {
+                    $erreurs[] = "La durée du prêt ne peut pas dépasser {$this->nbJours} jours.";
+                }
+            }
+        }
         return $erreurs;
     }
 

@@ -8,7 +8,7 @@
 | **Durée réelle** | |
 | **Dépôt public** | https://github.com/louminiha/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-04/journal-seance-04.md` |
-| **Dernier commit** |`Refactor models and tests; update validation logic and database connection handling` |
+| **Dernier commit** |`Add maximum loan duration validation in Pret model` |
 | **Système et version de PHP** |`Windows 11 - PHP 8.4.29`   |
 
 ---
@@ -40,7 +40,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | | 3.3 | Création des contrôleurs AccueilController, EquipementController et PretController. Déplacement de la logique de traitement des requêtes vers les contrôleurs et utilisation des modèles pour accéder aux données | | |
 | | 3.4 | Déplacement des vues dans app/Views/ et adaptation des chemins d'inclusion. Vérification des routes et comparaison du comportement avec celui de la séance 3 | | |
 | | 4 | Écriture de `tests/modeles.php` pour tester les modèles sans navigateur, sur une base SQLite temporaire créée à partir de `schema.sql`. Ajout de vérifications pour la recherche et la récupération des équipements, leur disponibilité, la validation d'un prêt, son enregistrement et son retour. | La base temporaire restait verrouillée au moment de sa suppression sous Windows | Fermeture du curseur PDO et libération des objets liés à la connexion avant de supprimer le fichier SQLite temporaire |
-| | 5 | | | |
+| | 5 | Ajout de la durée maximale de 14 jours dans la validation du modèle `Pret`. Audit des dépendances avec les trois recherches demandées dans les contrôleurs, les vues et les modèles. | Il fallait distinguer une règle métier des traitements HTTP et de l'affichage, et vérifier les couches demandées sans confondre les chemins des vues. | La règle est dans `app/Models/Pret.php`. Les trois recherches ne trouvent aucune occurrence interdite dans leurs répertoires cibles. |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -63,7 +63,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
-> Réponse :
+> Réponse : Dans la séance 4, la règle a demandé de modifier un seul fichier : `seance-04/app/Models/Pret.php`, où se trouve la validation métier. Dans la séance 2, la validation et le traitement du formulaire sont réunis dans `seance-02/formulaire.php` ; la même règle aurait donc aussi demandé de modifier un seul fichier. Le nombre de fichiers est identique, mais en MVC la règle est isolée dans le modèle au lieu d'être mêlée au traitement de la requête et à l'affichage.
 
 ---
 
@@ -71,19 +71,19 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| Nombre de vérifications écrites et nombre réussies | | |
-| `grep -rn "Database" app/Controllers app/Views` | | |
-| `grep -rnE "echo|<html|<div" app/Models` | | |
-| `grep -rnE "\$_GET|\$_POST" app/Models app/Views` | | |
-| Routes de la séance 3 conservées (codes 200, 404, 405, 302) | | |
+| Nombre de vérifications écrites et nombre réussies | 10 vérifications écrites réussi | oui |
+| `grep -rn "Database" app/Controllers app/Views` | Aucune correspondance dans les dossiers concernes | Oui |
+| `grep -rnE "echo|<html|<div" app/Models` | Aucune correspondance, il n'y a pas de HTML ou d'affichage dans les modèles | Oui |
+| `grep -rnE "\$_GET|\$_POST" app/Models app/Views` | Aucune correspondance, il n'y a pas de $_GET ou $_POST dans les modèles et les vues | Oui |
+| Routes de la séance 3 conservées (codes 200, 404, 405, 302) | toutes les routages sont conformes aux precedents | oui |
 
 ---
 
 ## 4. Expérience A de la partie 5 : modifier une règle de gestion
 
-- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** :
-- **Même modification dans la séance 2 : fichiers concernés** :
-- **Conclusion sur la séparation des responsabilités** :
+- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** : Un prêt dont la date de retour prévue dépasse de plus de 14 jours la date de sortie est refusé. Un fichier modifié pour la règle : `seance-04/app/Models/Pret.php`.
+- **Même modification dans la séance 2 : fichiers concernés** : `seance-02/formulaire.php`, qui regroupe la lecture du formulaire, sa validation, les requêtes SQL et l'affichage.
+- **Conclusion sur la séparation des responsabilités** : Le nombre de fichiers à modifier reste ici un fichier dans les deux versions, mais le MVC place la règle dans le modèle. Elle est ainsi séparée du contrôleur et de la vue, et plus facile à localiser et à tester indépendamment.
 
 ---
 

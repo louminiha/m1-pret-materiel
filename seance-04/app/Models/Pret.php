@@ -39,6 +39,21 @@ class Pret
         return $stmt->fetchAll();
     }
 
+    public function enRetard(): array
+    {
+        $stmt = $this->pdo->prepare(
+            'SELECT p.*, e.reference, e.designation
+             FROM prets p
+             JOIN equipements e ON e.id = p.equipement_id
+             WHERE p.date_retour_effective IS NULL
+               AND p.date_retour_prevue < :aujourdhui
+             ORDER BY p.date_retour_prevue ASC, p.id ASC'
+        );
+        $stmt->execute(['aujourdhui' => date('Y-m-d')]);
+
+        return $stmt->fetchAll();
+    }
+
     public  function valider(array $valeurs): array
     {
         $erreurs = [];

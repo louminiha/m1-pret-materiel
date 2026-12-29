@@ -64,6 +64,56 @@ try {
         'disponibles() retourne uniquement les équipements disponibles'
     );
 
+    $aujourdhui = new DateTimeImmutable('today');
+    $pretEnRetardId = null;
+    $pretDuJourId = null;
+    $pretFuturId = null;
+    $pretRetourneId = null;
+    $stmtRetards = $pdo->prepare(
+        'INSERT INTO prets
+            (equipement_id, emprunteur, email, date_sortie, date_retour_prevue, date_retour_effective)
+         VALUES
+            (3, :emprunteur, :email, :date_sortie, :date_retour_prevue, :date_retour_effective)'
+    );
+    foreach ([
+        ['retard', $aujourdhui->modify('-8 days'), $aujourdhui->modify('-1 day'), null],
+        ['aujourdhui', $aujourdhui->modify('-7 days'), $aujourdhui, null],
+        ['futur', $aujourdhui->modify('-6 days'), $aujourdhui->modify('+1 day'), null],
+        ['retourne', $aujourdhui->modify('-8 days'), $aujourdhui->modify('-1 day'), $aujourdhui],
+    ] as [$cas, $dateSortie, $dateRetourPrevue, $dateRetourEffective]) {
+        $stmtRetards->execute([
+            'emprunteur' => 'Test ' . $cas,
+            'email' => 'test@example.com',
+            'date_sortie' => $dateSortie->format('Y-m-d'),
+            'date_retour_prevue' => $dateRetourPrevue->format('Y-m-d'),
+            'date_retour_effective' => $dateRetourEffective?->format('Y-m-d'),
+        ]);
+        $id = (int) $pdo->lastInsertId();
+
+        if ($cas === 'retard') {
+            $pretEnRetardId = $id;
+        } elseif ($cas === 'aujourdhui') {
+            $pretDuJourId = $id;
+        } elseif ($cas === 'futur') {
+            $pretFuturId = $id;
+        } else {
+            $pretRetourneId = $id;
+        }
+    }
+    $stmtRetards->closeCursor();
+    unset($stmtRetards);
+    $idsEnRetard = array_map('intval', array_column($pret->enRetard(), 'id'));
+    verifier(
+        in_array($pretEnRetardId, $idsEnRetard, true),
+        'enRetard() inclut un prêt non rendu dont la date prévue est dépassée'
+    );
+    verifier(
+        !in_array($pretDuJourId, $idsEnRetard, true)
+            && !in_array($pretFuturId, $idsEnRetard, true)
+            && !in_array($pretRetourneId, $idsEnRetard, true),
+        'enRetard() exclut les prêts à rendre aujourd hui, futurs ou déjà rendus'
+    );
+
     $valeurs = [
         'emprunteur' => 'Test utilisateur',
         'email' => 'test@example.com',

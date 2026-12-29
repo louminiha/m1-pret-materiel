@@ -5,10 +5,10 @@
 | **Numéro ETU** | ETU003224 |
 | **Nom et prénom** | RAZANAKOTO Miharisoa Hasimanitriniaina |
 | **Date** | 28/12/2026 |
-| **Durée réelle** | |
+| **Durée réelle** | 2h 45 min |
 | **Dépôt public** | https://github.com/louminiha/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-04/journal-seance-04.md` |
-| **Dernier commit** |`Add maximum loan duration validation in Pret model` |
+| **Dernier commit** |`Add functionality to display overdue loans and update navigation` |
 | **Système et version de PHP** |`Windows 11 - PHP 8.4.29`   |
 
 ---
@@ -33,15 +33,15 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 |Création de la classe Database pour centraliser la connexion à la base SQLite. Mise en place de la propriété statique $pdo pour réutiliser une seule connexion. Création du modèle Equipement avec des méthodes statiques pour récupérer les données depuis la base (trouver(), tous(), disponibles(), etc..) | Compréhension de l'utilisation de static, notamment la différence entre une propriété statique et une propriété d'instance, ainsi que l'utilisation de self:: | Compréhension du fait qu'une méthode statique appartient à la classe et peut être appelée sans créer d'objet. Utilisation de self:: pour accéder aux propriétés et méthodes statiques de la classe |
-| | 2 | Mise en place du chargement automatique des classes avec l'autoloader. Configuration des espaces de noms et vérification de la correspondance entre les noms des classes et l'organisation des fichiers. Test du chargement automatique en utilisant le modèle Equipement depuis un script temporaire essai.php | Compréhension du fonctionnement de l'autoloader et du lien entre le namespace, le nom de la classe et le chemin du fichier | Vérification de la configuration de l'autoload et respect de la correspondance entre les espaces de noms, les dossiers et les noms des fichiers |
-| | 3.1 | Création de la classe Request pour centraliser la récupération et le nettoyage des données des requêtes HTTP. Création de la classe de base Controller avec les méthodes communes vue(), rediriger() et erreur() | Compréhension du rôle de la classe Request et de l'intérêt de regrouper les fonctionnalités communes dans un contrôleur de base | Utilisation de l'héritage pour permettre aux contrôleurs spécialisés de réutiliser les méthodes de Controller et centralisation de la lecture des paramètres HTTP dans Request |
-| | 3.2 | Création du Router pour associer les méthodes HTTP et les chemins aux actions des contrôleurs. Mise en place des routes dynamiques avec {id} et gestion des erreurs 404 et 405 | Erreur de type lors de l'appel de repartir() dans index.php, car les arguments transmis ne correspondaient pas à la signature de la méthode. Difficulté à comprendre la gestion des paramètres capturés et l'instanciation des contrôleurs | Vérification de la signature de repartir() et adaptation de son appel pour transmettre la méthode HTTP, le chemin et la table des routes |
-| | 3.3 | Création des contrôleurs AccueilController, EquipementController et PretController. Déplacement de la logique de traitement des requêtes vers les contrôleurs et utilisation des modèles pour accéder aux données | | |
-| | 3.4 | Déplacement des vues dans app/Views/ et adaptation des chemins d'inclusion. Vérification des routes et comparaison du comportement avec celui de la séance 3 | | |
-| | 4 | Écriture de `tests/modeles.php` pour tester les modèles sans navigateur, sur une base SQLite temporaire créée à partir de `schema.sql`. Ajout de vérifications pour la recherche et la récupération des équipements, leur disponibilité, la validation d'un prêt, son enregistrement et son retour. | La base temporaire restait verrouillée au moment de sa suppression sous Windows | Fermeture du curseur PDO et libération des objets liés à la connexion avant de supprimer le fichier SQLite temporaire |
-| | 5 | Ajout de la durée maximale de 14 jours dans la validation du modèle `Pret`. Audit des dépendances avec les trois recherches demandées dans les contrôleurs, les vues et les modèles. | Il fallait distinguer une règle métier des traitements HTTP et de l'affichage, et vérifier les couches demandées sans confondre les chemins des vues. | La règle est dans `app/Models/Pret.php`. Les trois recherches ne trouvent aucune occurrence interdite dans leurs répertoires cibles. |
-| | 6 | | | |
+| 18h08 | 1 |Création de la classe Database pour centraliser la connexion à la base SQLite. Mise en place de la propriété statique $pdo pour réutiliser une seule connexion. Création du modèle Equipement avec des méthodes statiques pour récupérer les données depuis la base (trouver(), tous(), disponibles(), etc..) | Compréhension de l'utilisation de static, notamment la différence entre une propriété statique et une propriété d'instance, ainsi que l'utilisation de self:: | Compréhension du fait qu'une méthode statique appartient à la classe et peut être appelée sans créer d'objet. Utilisation de self:: pour accéder aux propriétés et méthodes statiques de la classe |
+| 18h20 | 2 | Mise en place du chargement automatique des classes avec l'autoloader. Configuration des espaces de noms et vérification de la correspondance entre les noms des classes et l'organisation des fichiers. Test du chargement automatique en utilisant le modèle Equipement depuis un script temporaire essai.php | Compréhension du fonctionnement de l'autoloader et du lien entre le namespace, le nom de la classe et le chemin du fichier | Vérification de la configuration de l'autoload et respect de la correspondance entre les espaces de noms, les dossiers et les noms des fichiers |
+| 18h32 | 3.1 | Création de la classe Request pour centraliser la récupération et le nettoyage des données des requêtes HTTP. Création de la classe de base Controller avec les méthodes communes vue(), rediriger() et erreur() | Compréhension du rôle de la classe Request et de l'intérêt de regrouper les fonctionnalités communes dans un contrôleur de base | Utilisation de l'héritage pour permettre aux contrôleurs spécialisés de réutiliser les méthodes de Controller et centralisation de la lecture des paramètres HTTP dans Request |
+| 18h47 | 3.2 | Création du Router pour associer les méthodes HTTP et les chemins aux actions des contrôleurs. Mise en place des routes dynamiques avec {id} et gestion des erreurs 404 et 405 | Erreur de type lors de l'appel de repartir() dans index.php, car les arguments transmis ne correspondaient pas à la signature de la méthode. Difficulté à comprendre la gestion des paramètres capturés et l'instanciation des contrôleurs | Vérification de la signature de repartir() et adaptation de son appel pour transmettre la méthode HTTP, le chemin et la table des routes |
+| 19h07 | 3.3 | Création des contrôleurs AccueilController, EquipementController et PretController. Déplacement de la logique de traitement des requêtes vers les contrôleurs et utilisation des modèles pour accéder aux données | | |
+| 19h25 | 3.4 | Déplacement des vues dans app/Views/ et adaptation des chemins d'inclusion. Vérification des routes et comparaison du comportement avec celui de la séance 3 | | |
+| 19h37 | 4 | Écriture de `tests/modeles.php` pour tester les modèles sans navigateur, sur une base SQLite temporaire créée à partir de `schema.sql`. Ajout de vérifications pour la recherche et la récupération des équipements, leur disponibilité, la validation d'un prêt, son enregistrement et son retour. | La base temporaire restait verrouillée au moment de sa suppression sous Windows | Fermeture du curseur PDO et libération des objets liés à la connexion avant de supprimer le fichier SQLite temporaire |
+| 20h02 | 5 | Ajout de la durée maximale de 14 jours dans la validation du modèle `Pret`. Audit des dépendances avec les trois recherches demandées dans les contrôleurs, les vues et les modèles. | Il fallait distinguer une règle métier des traitements HTTP et de l'affichage, et vérifier les couches demandées sans confondre les chemins des vues. | La règle est dans `app/Models/Pret.php`. Les trois recherches ne trouvent aucune occurrence interdite dans leurs répertoires cibles. |
+| 20h20 | 6 | Ajout de la liste des prêts en retard avec la méthode `Pret::enRetard()`, la route `GET /prets/retards`, l'action du contrôleur et une vue avec lien dans la navigation | |  |
 
 ### Questions posées par le TP
 
@@ -138,10 +138,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-04/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : B
+- **Démarche suivie** : Ajout de `Pret::enRetard()` pour sélectionner les prêts sans date de retour effective dont la date prévue est antérieure à aujourd'hui. Ajout de la route `GET /prets/retards`, de l'action du contrôleur, de la vue et d'un lien dans la navigation
+- **Résultat** (captures dans `journal/seance-04/captures/`) : resultat dans le dossier captures
+- **Limites constatées** : 
 
 ---
 
@@ -149,51 +149,52 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Rôle du modèle, de la vue et du contrôleur, en une phrase chacun**
 
-> 
+> Le role du modele c'est pour gèrer les données et les interactions avec la base de données, notamment la persistance des donnees, la vue présente les informations à l'utilisateur à travers l'interface HTML, sans gérer la logique métier, le controlleur reçoit les requêtes de l'utilisateur, traite les données, fait appel aux modèles et choisit la vue à afficher
 
 **2. Deux règles de dépendance entre modèle, vue et contrôleur**
 
-> 
+> Le contrôleur peut faire appel au modèle pour récupérer ou modifier les données, puis transmettre les résultats à la vue. La vue ne doit pas accéder directement au modèle ou à la base de données. Le modèle ne doit pas dépendre de la vue ni du contrôleur
 
 **3. Rôle du chargeur automatique et association d'une classe à un fichier**
 
-> 
+> Le chargeur automatique permet de charger automatiquement une classe lorsqu'elle est utilisée, sans avoir à faire un require pour chaque fichier. Dans notre projet, le nom de la classe correspond au nom du fichier, par exemple la classe Pret se trouve dans app/Models/Pret.php
 
 **4. Pourquoi tester un modèle sans passer par le navigateur ?**
 
-> 
+> Cela permet de vérifier directement le fonctionnement des méthodes du modèle, de détecter rapidement les erreurs et de tester les interactions avec la base de données sans dépendre de l'interface ou des requêtes HTTP
 
 **5. Différence entre une méthode `static` et une méthode d'instance, avec un exemple de chaque dans l'application**
 
-> 
+> Une méthode static appartient à la classe et peut être appelée sans créer d'objet, par exemple Database::connexion(). Une méthode d'instance appartient à un objet et nécessite son instanciation, par exemple $pret->historiqueEquipement($id)
 
 **6. Deux limites de ce MVC fait maison**
 
-> 
+> - Il ne dispose pas de toutes les fonctionnalités et protections intégrées dans les frameworks MVC comme Laravel ou Symfony
+- La gestion des routes, des erreurs et de la sécurité doit être développée manuellement, ce qui peut rendre le projet plus difficile à maintenir lorsqu'il devient complexe
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : Le rôle de chaque composant du MVC et la séparation des responsabilités entre le modèle, la vue et le contrôleur
+- **Une notion encore floue** : Le fonctionnement du chargeur automatique (autoload) et la manière dont il retrouve automatiquement le fichier correspondant à une classe
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : spl_autoload_register(...) dans app/Core/autoload.php, notamment le fonctionnement du callback
+- **Part du travail assistée par l'IA** (estimation en %) : 30
 - **Trois éléments de code écrits à la main qu'une bibliothèque pourrait fournir (pour la séance 5)** :
-  1.
-  2.
-  3.
-- **Question à poser en début de séance 5** :
+  1. Le système de routage qui associe les URL aux contrôleurs et à leurs actions
+  2. Le chargeur automatique des classes (autoload)
+  3. La gestion des messages flash en session
+- **Question à poser en début de séance 5** : Quels sont les avantages et les inconvénients d'utiliser un framework comme Laravel plutôt que de continuer à développer notre propre architecture MVC
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | ☐ | ☐ |
-| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | ☐ |
-| Écrire un test automatisé simple | ☐ | ☐ | ☐ | ☐ |
-| Expliquer une règle de dépendance entre couches | ☐ | ☐ | ☐ | ☐ |
+| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☐ | ☒ |
+| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | ☒ | ☐ |
+| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | ☒ |
+| Écrire un test automatisé simple | ☐ | ☐ | ☒ | ☐ |
+| Expliquer une règle de dépendance entre couches | ☐ | ☐ | ☐ | ☒ |
 
 ---
 

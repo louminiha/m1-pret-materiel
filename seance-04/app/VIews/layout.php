@@ -3,6 +3,7 @@ $chemin = chemin_courant();
 $accueilActif = $chemin === '/';
 $equipementsActif = $chemin === '/equipements' || str_starts_with($chemin, '/equipements/');
 $nouveauPretActif = $chemin === '/prets/nouveau';
+$retardsActif = $chemin === '/prets/retards';
 ?>
 <!DOCTYPE html>
 <html lang="fr" data-bs-theme="light">
@@ -44,6 +45,13 @@ $nouveauPretActif = $chemin === '/prets/nouveau';
                                 <?= $nouveauPretActif ? 'aria-current="page"' : '' ?>
                                 href="<?= e(url('/prets/nouveau')) ?>">
                                 Nouveau prêt
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link <?= $retardsActif ? 'active' : '' ?>"
+                                <?= $retardsActif ? 'aria-current="page"' : '' ?>
+                                href="<?= e(url('/prets/retards')) ?>">
+                                Prêts en retard
                             </a>
                         </li>
                     </ul>

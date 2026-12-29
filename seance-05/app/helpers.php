@@ -46,12 +46,14 @@ function rediriger(string $adresse): void
 
 function erreur(int $code, string $message): void
 {
-    Flight::response()->status($code);
+    ob_start();
     afficher('erreur', [
         'code' => $code,
         'message' => $message
     ], 'Erreur ' . $code);
-    Flight::stop();
+    $contenu = ob_get_clean();
+
+    Flight::halt($code, $contenu);
 }
 function definir_message(string $message): void
 {

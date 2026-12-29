@@ -8,7 +8,7 @@
 | **Durée réelle** | |
 | **Dépôt public** | https://github.com/louminiha/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-04/journal-seance-04.md` |
-| **Dernier commit** |`Implement MVC structure with controllers for Equipement and Pret; update routing and views` |
+| **Dernier commit** |`Refactor models and tests; update validation logic and database connection handling` |
 | **Système et version de PHP** |`Windows 11 - PHP 8.4.29`   |
 
 ---
@@ -39,7 +39,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | | 3.2 | Création du Router pour associer les méthodes HTTP et les chemins aux actions des contrôleurs. Mise en place des routes dynamiques avec {id} et gestion des erreurs 404 et 405 | Erreur de type lors de l'appel de repartir() dans index.php, car les arguments transmis ne correspondaient pas à la signature de la méthode. Difficulté à comprendre la gestion des paramètres capturés et l'instanciation des contrôleurs | Vérification de la signature de repartir() et adaptation de son appel pour transmettre la méthode HTTP, le chemin et la table des routes |
 | | 3.3 | Création des contrôleurs AccueilController, EquipementController et PretController. Déplacement de la logique de traitement des requêtes vers les contrôleurs et utilisation des modèles pour accéder aux données | | |
 | | 3.4 | Déplacement des vues dans app/Views/ et adaptation des chemins d'inclusion. Vérification des routes et comparaison du comportement avec celui de la séance 3 | | |
-| | 4 | | | |
+| | 4 | Écriture de `tests/modeles.php` pour tester les modèles sans navigateur, sur une base SQLite temporaire créée à partir de `schema.sql`. Ajout de vérifications pour la recherche et la récupération des équipements, leur disponibilité, la validation d'un prêt, son enregistrement et son retour. | La base temporaire restait verrouillée au moment de sa suppression sous Windows | Fermeture du curseur PDO et libération des objets liés à la connexion avant de supprimer le fichier SQLite temporaire |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -59,7 +59,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
-> Réponse :
+> Réponse : Ce script teste les modèles et leurs échanges avec la base, mais pas le parcours HTTP complet. Il ne vérifie donc pas que le routeur associe correctement une adresse et une méthode à un contrôleur, ni les codes HTTP, les redirections ou les messages de session. Il ne vérifie pas non plus le rendu des vues et les interactions dans le navigateur. Ces comportements dépendent de la requête web et de la réponse envoyée au client ; il faut des tests d'intégration HTTP ou des tests dans un navigateur pour les couvrir.
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
@@ -111,6 +111,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée (documentation, test, relecture du code)** : Relecture de `Router.php` et `Controller.php`, notamment de la déclaration de l'attribut et de la méthode `erreur()`.
 - **Apprentissage (une phrase, avec vos mots)** : Un constructeur permet d'initialiser les attributs d'une classe, mais il faut aussi respecter les relations entre les classes et les règles de visibilité.
 
+### Échange n° 3
+
+- **Partie / niveau** : Partie 4 – Niveau 2, tests des modèles sans navigateur
+- **Essai seul avant le prompt (durée, résultat)** : Le test de retour affichait `OK`, mais le script terminait quand même en échec avec un avertissement `unlink(...): Resource temporarily unavailable` sous Windows.
+- **Prompt envoyé** : Pourquoi le test affiche-t-il `OK` pour le retour, puis échoue à supprimer la base SQLite temporaire ?
+- **Réponse retenue (résumé)** : La connexion PDO avait été fermée, mais un `PDOStatement` était encore référencé. Sous Windows, ce statement pouvait maintenir le fichier SQLite ouvert et empêcher sa suppression.
+- **Réponse rejetée ou modifiée, avec la raison** : Aucune réponse rejetée.
+- **Vérification effectuée (documentation, test, relecture du code)** : Relecture du bloc `finally` dans `tests/modeles.php` et ajout de `closeCursor()`, puis libération du statement et des objets avant la fermeture de la connexion PDO et la suppression du fichier temporaire. Le test doit être relancé avec `php tests/modeles.php` pour confirmer le résultat.
+- **Apprentissage (une phrase, avec vos mots)** : Sur Windows, il faut libérer les statements PDO qui utilisent une base SQLite avant de supprimer son fichier.
+
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
@@ -121,7 +131,8 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+| `Uncaught TypeError: App\Core\Router::repartir(): Argument #1 ($methode) must be of type string, App\Core\Request given, called in D:\S7\m1-pret-materiel\seance-04\public\index.php on line 10 and defined in D:\S7\m1-pret-materiel\seance-04\app\Core\Router.php:7` | `public/index.php` transmettait un objet `Request`, alors que `Router::repartir()` attendait la méthode HTTP, le chemin et la table des routes. | Charger les routes puis appeler `repartir()` avec la méthode, le chemin et les routes. | Comparer la signature d'une méthode avec les arguments envoyés lors de son appel, puis tester le point d'entrée après un changement de routage. |
+| `PHP Warning: unlink(C:\Users\hp\AppData\Local\Temp\pre1E27.tmp): Resource temporarily unavailable in D:\S7\m1-pret-materiel\seance-04\tests\modeles.php on line 135` | Un `PDOStatement` référençait encore la base SQLite temporaire ; sous Windows, le fichier ne pouvait pas être supprimé tant qu'il restait ouvert. | Fermer le curseur et libérer le statement et les objets liés, puis fermer la connexion PDO avant `unlink()`. | Dans un bloc de nettoyage, libérer explicitement les statements et connexions qui utilisent un fichier temporaire avant de le supprimer. |
 
 ---
 

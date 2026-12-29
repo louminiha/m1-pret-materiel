@@ -4,13 +4,13 @@ namespace App\Models;
 
 use App\Core\Database;
 use PDO;
+
 class Equipement
 {
     protected PDO $pdo;
-
-    public function __construct()
+    public function __construct(?PDO $pdo = null)
     {
-        $this->pdo = Database::connexion();
+        $this->pdo = $pdo ?? Database::connexion();
     }
     public function trouver(int $id): array|false
     {

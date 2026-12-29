@@ -50,7 +50,7 @@ class PretController extends Controller
             'date_retour' => $this->requete->post('date_retour')
         ];
 
-        $erreurs = Pret::valider($valeurs);
+        $erreurs = $this->pret->valider($valeurs);
         if (!empty($erreurs)) {
             $this->afficherFormulaire($valeurs, $erreurs);
             return;

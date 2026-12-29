@@ -9,9 +9,9 @@ class Pret
 {
     protected PDO $pdo;
 
-    public function __construct()
+    public function __construct(?PDO $pdo = null)
     {
-        $this->pdo = Database::connexion();
+        $this->pdo = $pdo ?? Database::connexion();
     }
     public function deEquipement(int $id): array|false
     {
@@ -38,7 +38,7 @@ class Pret
         return $stmt->fetchAll();
     }
 
-    public static function valider(array $valeurs): array
+    public  function valider(array $valeurs): array
     {
         $erreurs = [];
 
@@ -52,6 +52,16 @@ class Pret
 
         if ($valeurs['equipement'] <= 0) {
             $erreurs[] = 'Veuillez sélectionner un équipement.';
+        } else {
+            $stmt = $this->pdo->prepare(
+                'SELECT etat FROM equipements WHERE id = :id'
+            );
+            $stmt->execute(['id' => $valeurs['equipement']]);
+            $equipement = $stmt->fetch();
+
+            if ($equipement === false || $equipement['etat'] !== 'Disponible') {
+                $erreurs[] = "Cet équipement n'est plus disponible.";
+            }
         }
 
         if ($valeurs['remarques'] === '') {

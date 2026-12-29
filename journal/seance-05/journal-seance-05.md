@@ -8,7 +8,7 @@
 | **Durée réelle** | |
 | **Dépôt public** | https://github.com/louminiha/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-05/journal-seance-05.md` |
-| **Dernier commit** |`Refactor controllers to remove dependency on base Controller class, update routing to use Flight framework, and enhance input validation for IDs in PretController and EquipementController` |
+| **Dernier commit** |`Refactor view rendering to use afficher function, update routes for 404 handling, and adjust autoloading in tests` |
 | **Système et version de Composer et PHP** | `Windows 11 - PHP 8.2.12 - Composer version 2.9.2`  |
 
 ---

@@ -23,7 +23,7 @@ class PretController
         $equipements = $this->equipement->disponibles();
         $idSelectionne = filter_var(Flight::request()->query->id, FILTER_VALIDATE_INT);
 
-        \vue('formulaire', [
+        \afficher('formulaire', [
             'equipements' => $equipements,
             'valeurs' => [
                 'emprunteur' => '',
@@ -39,7 +39,7 @@ class PretController
 
     public function retards(): void
     {
-        \vue('retards', [
+        \afficher('retards', [
             'prets' => $this->pret->enRetard(),
         ], 'Prêts en retard');
     }
@@ -97,7 +97,7 @@ class PretController
     {
         $equipements = $this->equipement->disponibles();
 
-        \vue('formulaire', [
+        \afficher('formulaire', [
             'equipements' => $equipements,
             'valeurs' => $valeurs,
             'erreurs' => $erreurs

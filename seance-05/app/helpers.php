@@ -2,7 +2,7 @@
 
 function chemin_courant(): string
 {
-    $chemin = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
+    $chemin = parse_url(Flight::request()->url, PHP_URL_PATH);
 
     return rtrim((string) $chemin, '/') ?: '/';
 }
@@ -31,28 +31,27 @@ function url(string $chemin = ''): string
     return rtrim((string) $chemin, '/') ?: '/';
 }
 
-function vue(string $gabarit, array $donnees = [], string $titre = ''): void
+function afficher(string $gabarit, array $donnees = [], string $titre = ''): void
 {
-    extract($donnees, EXTR_SKIP);
-
-    ob_start();
-    require RACINE . '/app/Views/' . $gabarit . '.php';
-    $contenu = ob_get_clean();
-
-    require RACINE . '/app/Views/layout.php';
+    Flight::render($gabarit, $donnees, 'contenu');
+    Flight::render('layout', [
+        'titre' => $titre
+    ]);
 }
 
 function rediriger(string $adresse): void
 {
-    header('Location: ' . url($adresse), true, 303);
-    exit;
+    Flight::redirect(url($adresse));
 }
 
 function erreur(int $code, string $message): void
 {
-    http_response_code($code);
-    vue('erreur', ['code' => $code, 'message' => $message], 'Erreur ' . $code);
-    exit;
+    Flight::response()->status($code);
+    afficher('erreur', [
+        'code' => $code,
+        'message' => $message
+    ], 'Erreur ' . $code);
+    Flight::stop();
 }
 function definir_message(string $message): void
 {

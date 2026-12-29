@@ -23,7 +23,7 @@ class EquipementController
 
         $equipements = $this->equipement->tous($recherche);
 
-        \vue('liste', [
+        \afficher('liste', [
             'equipements' => $equipements,
             'recherche' => $recherche
         ], 'Équipements');
@@ -45,7 +45,7 @@ class EquipementController
             return;
         }
 
-        \vue('detail', [
+        \afficher('detail', [
             'equipement' => $equipement,
             'prets' => $this->pret->historiqueEquipement($id),
         ], 'Détail équipement');

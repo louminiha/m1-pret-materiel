@@ -14,7 +14,7 @@ if ($fichierBase === false) {
 define('DB_FILE', $fichierBase);
 
 require_once __DIR__ . '/../config/config.php';
-require_once RACINE . '/app/autoload.php';
+require __DIR__ . '/../vendor/autoload.php';
 
 $echecs = 0;
 

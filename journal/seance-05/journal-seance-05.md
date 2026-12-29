@@ -8,7 +8,7 @@
 | **Durée réelle** | |
 | **Dépôt public** | https://github.com/louminiha/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-05/journal-seance-05.md` |
-| **Dernier commit** |`init seance 05` |
+| **Dernier commit** |`Update autoloading configuration to use Composer's PSR-4 standard and adjust file inclusions` |
 | **Système et version de Composer et PHP** | `Windows 11 - PHP 8.2.12 - Composer version 2.9.2`  |
 
 ---
@@ -36,7 +36,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| | 1 | Configuration de l'autoload PSR-4 dans composer.json pour associer App\ au dossier app/, régénération du chargeur avec composer dump-autoload, suppression de app/autoload.php, remplacement des inclusions dans public/index.php, init.php et tests/modeles.php, puis exécution de php tests/modeles.php | Comprendre le fonctionnement de PSR-4 et adapter les chemins d'inclusion selon l'emplacement des fichiers | Configuration de psr-4 et utilisation de require __DIR__ . '/../vendor/autoload.php'; pour centraliser le chargement automatique des classes avec Composer |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -47,7 +47,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 **Partie 1 : que contient `composer.lock` et pourquoi le versionne-t-on ? Quelle différence entre `composer install` et `composer update` ?**
 
-> Réponse :
+> Réponse : Le fichier composer.lock contient la liste exacte des dépendances installées dans le projet, notamment : le nom des packages, leur version exacte, les informations sur leurs dépendances,les références permettant de retrouver les versions précises des packages, l'importance de versionner ce fichier reside dans le fait qu'on pourra travaillé exactement sur les mêmes versions des dépendances (donc on peut le tracer) si on decide de clowner le repo, ce qui permet de ne pas trop surcharger le depot du projet tout en sachant quelles sont les versions de dependances utilises, la difference entre `composer install` et `composer update` se situe notamment par le fait que `composer install` installe les dépendances définies dans composer.lock et `composer update` recherche les versions les plus récentes compatibles avec les contraintes de composer.json, ce qui siginifie notamment que le premier ne met normalement pas à jour les versions verrouillée et respecte les versions exactes du fichier lock et le second peut modifier les versions des dépendances et met à jour composer.lock
 
 **Partie 2 : qui crée l'objet contrôleur : votre code ou Flight ? Que se passe-t-il si une méthode de contrôleur déclare un paramètre `int $id` ? Notez le message d'erreur exact et son explication.**
 

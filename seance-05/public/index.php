@@ -1,0 +1,18 @@
+<?php
+session_start();
+
+require __DIR__ . '/../config/config.php';
+require RACINE . '/app/autoload.php';
+require RACINE . '/app/helpers.php';
+
+use App\Core\Router;
+
+$routes = require RACINE . '/config/routes.php';
+
+$routeur = new Router();
+
+$routeur->repartir(
+    $_SERVER['REQUEST_METHOD'],
+    parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH),
+    $routes
+);

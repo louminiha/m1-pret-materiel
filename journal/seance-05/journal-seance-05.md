@@ -5,10 +5,10 @@
 | **Numéro ETU** | ETU003224 |
 | **Nom et prénom** | RAZANAKOTO Miharisoa Hasimanitriniaina |
 | **Date** | 29/12/2026 |
-| **Durée réelle** | |
+| **Durée réelle** | 3h |
 | **Dépôt public** | https://github.com/louminiha/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-05/journal-seance-05.md` |
-| **Dernier commit** |`Add API endpoints for equipment listing and detail retrieval` |
+| **Dernier commit** |`Add API response images and update journal with session details` |
 | **Système et version de Composer et PHP** | `Windows 11 - PHP 8.2.12 - Composer version 2.9.2`  |
 
 ---
@@ -36,12 +36,12 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | Configuration de l'autoload PSR-4 dans composer.json pour associer App\ au dossier app/, régénération du chargeur avec composer dump-autoload, suppression de app/autoload.php, remplacement des inclusions dans public/index.php, init.php et tests/modeles.php, puis exécution de php tests/modeles.php | Comprendre le fonctionnement de PSR-4 et adapter les chemins d'inclusion selon l'emplacement des fichiers | Configuration de psr-4 et utilisation de require __DIR__ . '/../vendor/autoload.php'; pour centraliser le chargement automatique des classes avec Composer |
-| | 2 | Remplacement de l'ancien système de routage par les déclarations Flight::route(), configuration du point d'entrée avec Flight::start(), adaptation des contrôleurs pour utiliser les fonctions d'aide globales, récupération du paramètre de recherche avec Flight::request()->query, puis test des différentes routes (/, /equipements, /equipements/2, /equipements/abc) | Erreur HTTP 500 lors de l'accès aux routes, notamment à cause du type de l'identifiant : Flight transmettait les paramètres d'URL sous forme de chaînes alors que certaines méthodes exigeaient un entier | Diagnostic des erreurs, modification des méthodes detail() et retour() pour recevoir les identifiants sous forme de chaînes, validation avec filter_var() puis conversion en entier avant l'appel aux modèles |
-| | 3 | Migration des contrôleurs vers l'objet Flight::request() (propriétés query et data), rendu via Flight::render() et le helper afficher(), navigation basée sur request()->url, gestion notFound et redirections Flight | Des appels hérités de l'ancien contrôleur et des superglobales restaient dans la migration ; le helper de rendu avait deux noms | Utilisation des fonctions afficher(), erreur() et rediriger() ; mapping notFound centralisé dans config/routes.php ; tests/modeles.php charge maintenant vendor/autoload.php |
-| | 4 | | | |
-| | 5 | | | |
-| | 6 | | | |
+| 10:00 | 1 | Configuration de l'autoload PSR-4 dans composer.json pour associer App\ au dossier app/, régénération du chargeur avec composer dump-autoload, suppression de app/autoload.php, remplacement des inclusions dans public/index.php, init.php et tests/modeles.php, puis exécution de php tests/modeles.php | Comprendre le fonctionnement de PSR-4 et adapter les chemins d'inclusion selon l'emplacement des fichiers | Configuration de psr-4 et utilisation de require __DIR__ . '/../vendor/autoload.php'; pour centraliser le chargement automatique des classes avec Composer |
+| 10h40 | 2 | Remplacement de l'ancien système de routage par les déclarations Flight::route(), configuration du point d'entrée avec Flight::start(), adaptation des contrôleurs pour utiliser les fonctions d'aide globales, récupération du paramètre de recherche avec Flight::request()->query, puis test des différentes routes (/, /equipements, /equipements/2, /equipements/abc) | Erreur HTTP 500 lors de l'accès aux routes, notamment à cause du type de l'identifiant : Flight transmettait les paramètres d'URL sous forme de chaînes alors que certaines méthodes exigeaient un entier | Diagnostic des erreurs, modification des méthodes detail() et retour() pour recevoir les identifiants sous forme de chaînes, validation avec filter_var() puis conversion en entier avant l'appel aux modèles |
+| 11h20 | 3 | Migration des contrôleurs vers l'objet Flight::request() (propriétés query et data), rendu via Flight::render() et le helper afficher(), navigation basée sur request()->url, gestion notFound et redirections Flight | Des appels hérités de l'ancien contrôleur et des superglobales restaient dans la migration ; le helper de rendu avait deux noms | Utilisation des fonctions afficher(), erreur() et rediriger() ; mapping notFound centralisé dans config/routes.php ; tests/modeles.php charge maintenant vendor/autoload.php |
+| 12h00 | 4 | Completer le tableau comparatif entre le routeur développé à la séance 4 et Flight. Comparaison de la lecture des méthodes et chemins, de la correspondance des routes, des paramètres, des requêtes GET/POST, du rendu des vues, des erreurs HTTP, des redirections et du chargement des classes | dentifier les fonctionnalités désormais prises en charge par Flight et distinguer celles qui étaient auparavant gérées manuellement | Comparaison des deux implémentations en s'appuyant sur le code réalisé précédemment et les nouvelles fonctionnalités de Flight. Estimation des lignes de code supprimées grâce à l'utilisation du micro-framework |
+| 12h15 | 5 | Lecture des fichiers Router.php et Route.php dans vendor/flightphp/core/flight/net/. Analyse de la transformation des paramètres @id:[0-9]+ en expressions régulières. Tests avec curl -i pour observer le comportement d'une requête GET sur une route déclarée uniquement en POST et analyse du code HTTP de redirection | Comprendre certains comportements internes de Flight qui ne sont pas directement visibles lors de l'utilisation de ses méthodes | Lecture du code source de Flight pour retrouver les mécanismes de correspondance des routes et de génération des réponses HTTP, puis comparaison avec les résultats des tests |
+| 12h35 | 6 | Réalisation du défi A : ajout des routes GET /api/equipements et GET /api/equipements/@id pour exposer les équipements au format JSON avec Flight::json(). Gestion du cas où un équipement n'existe pas avec une réponse HTTP 404 et un message JSON explicatif | Comprendre comment retourner des réponses JSON avec Flight (resaka syntaxe) et gérer correctement les codes HTTP selon le résultat de la recherche | Utilisation de Flight::json() pour générer les réponses JSON et définition du code HTTP 404 lorsqu'un identifiant ne correspond à aucun équipement |
 
 ### Questions posées par le TP
 
@@ -84,11 +84,11 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | `GET /` | code HTTP 200 | oui |
 | `GET /equipements/2` | code HTTP 200 | oui |
 | `GET /equipements/abc` | erreur 404 | oui |
-| `GET /equipements/999` | Non retesté ici ; attendu 404 si l'équipement n'existe pas | À confirmer par exécution |
-| `POST /prets/nouveau` avec des données invalides | Non retesté ici ; attendu 200 avec les erreurs de validation | À confirmer par exécution |
-| `POST /prets/nouveau` avec des données valides (code de redirection) | Non retesté ici ; attendu 303 si l'équipement est disponible | À confirmer par exécution |
-| `GET /prets/3/retour` (route déclarée en POST seulement) | Non retesté ici ; Flight sélectionne 405 | À confirmer par exécution |
-| `php tests/modeles.php` | Non exécuté ici | À lancer avant le rendu |
+| `GET /equipements/999` | erreur 404 | oui |
+| `POST /prets/nouveau` avec des données invalides | renvoi l'erreur et l'affiche sur le formulaire | oui |
+| `POST /prets/nouveau` avec des données valides (code de redirection) | code de redirection 303, redirige vers le detail de l'equipement | oui |
+| `GET /prets/3/retour` (route déclarée en POST seulement) | HTTP/1.1 405 Method Not Allowed | oui |
+| `php tests/modeles.php` | tous les test passent avec OK | oui |
 
 ---
 
@@ -142,9 +142,9 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-05/captures/`) :
+- **Défi choisi** (A, B, C ou D) : A
+- **Démarche suivie** : implementation de la methode qui retoune une reponse json pour les endpoints respectifs `/api/equipements` et `/api/equipements/@id:[0-9]+`, utilisation de `Flight::json` et mapping de ces methodes + endpoints dans `routes.php`
+- **Résultat** (captures dans `journal/seance-05/captures/`) : dans le dossier captures, pour afficher les resultats respectifs cote navigateur 
 - **Limites constatées** :
 
 ---
@@ -153,51 +153,51 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Apport de Composer à un projet PHP**
 
-> 
+> Composer permet de gérer les dépendances du projet, d'installer les bibliothèques externes et de charger automatiquement les classes grâce à l'autoloading
 
 **2. Pourquoi versionner `composer.lock` mais pas `vendor/` ?**
 
-> 
+> composer.lock garantit que les mêmes versions des dépendances seront installées sur les différents environnements. Le dossier vendor/ n'est pas versionné, car il peut être recréé avec composer install (en plus il est tres lourd)
 
 **3. Comment Flight associe-t-il une route à une méthode de contrôleur ?**
 
-> 
+> Flight compare l'URL et la méthode HTTP de la requête avec les routes déclarées. Lorsqu'une route correspond, il exécute la méthode du contrôleur associée, en lui transmettant éventuellement les paramètres de l'URL
 
 **4. Un comportement de Flight qui a différé de votre routeur de la séance 4**
 
-> 
+> Contrairement à mon routeur de la séance 4, où je devais parcourir les routes et vérifier manuellement les correspondances, Flight prend directement en charge cette association. Il gère également les paramètres des routes
 
 **5. Deux éléments que Flight ne fournit pas et que l'application doit toujours écrire**
 
-> 
+> Flight ne fournit pas la logique métier de l'application ni les modèles permettant d'accéder aux données. Je dois toujours développer ces éléments, notamment les opérations sur les équipements et les prêts 
 
 **6. Une raison d'utiliser un micro-framework et une raison de s'en passer**
 
-> 
+> Un micro-framework comme Flight permet de gagner du temps en simplifiant la gestion des routes et des requêtes, tout en restant léger. En revanche, il peut être préférable de s'en passer pour un petit projet très simple ou pour apprendre à comprendre et construire soi-même le fonctionnement d'un routeur MVC
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : Le rôle de Composer dans la gestion des dépendances d'un projet PHP. Je comprends également l'intérêt du fichier composer.lock pour conserver les mêmes versions des dépendances lors de l'installation du projet dans un autre environnement
+- **Une notion encore floue** : Le fonctionnement interne de Flight, notamment la manière dont il associe les routes aux méthodes des contrôleurs et gère les paramètres transmis dans les URL
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :  
+- **Part du travail assistée par l'IA** (estimation en %) :35
 - **Résultat de l'installation de Docker (pour la séance 6)** :
-  1.
-  2.
-  3.
-- **Question à poser en début de séance 6** :
+  1.Docker Desktop téléchargé et installé
+  2.Docker Desktop démarre correctement
+  3. Vérification de l'installation avec docker --version : Docker version 28.3.3, build 980b856
+- **Question à poser en début de séance 6** : Quelle est la différence entre une image Docker et un conteneur, et comment les utiliser pour exécuter notre application PHP avec ses dépendances sans devoir configurer manuellement l'environnement sur chaque machine ?
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Utiliser Composer (`require`, `install`, `dump-autoload`) | ☐ | ☐ | ☐ | ☐ |
-| Déclarer des routes avec contraintes | ☐ | ☐ | ☐ | ☐ |
-| Lire et produire une requête et une réponse HTTP avec un framework | ☐ | ☐ | ☐ | ☐ |
-| Lire le code source d'une bibliothèque | ☐ | ☐ | ☐ | ☐ |
-| Comparer code maison et framework | ☐ | ☐ | ☐ | ☐ |
+| Utiliser Composer (`require`, `install`, `dump-autoload`) | ☐ | ☐ | ☐ | ☒ |
+| Déclarer des routes avec contraintes | ☐ | ☐ | ☐ | ☒ |
+| Lire et produire une requête et une réponse HTTP avec un framework | ☐ | ☐ | ☐ | ☒ |
+| Lire le code source d'une bibliothèque | ☐ | ☐ | ☐ | ☒ |
+| Comparer code maison et framework | ☐ | ☐ | ☐ | ☒ |
 
 ---
 

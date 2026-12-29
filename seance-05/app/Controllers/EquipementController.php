@@ -50,4 +50,49 @@ class EquipementController
             'prets' => $this->pret->historiqueEquipement($id),
         ], 'Détail équipement');
     }
+
+    public function apiListe(): void
+    {
+        $equipements = $this->equipement->tous();
+
+        Flight::json([
+            'code' => 200,
+            'success' => true,
+            'message' => 'Liste des équipements récupérée avec succès.',
+            'data' => $equipements
+        ], 200);
+    }
+
+    public function apiDetail(string $id): void
+    {
+        $id = filter_var($id, FILTER_VALIDATE_INT);
+
+        if ($id === false || $id <= 0) {
+            Flight::json([
+                'code' => 404,
+                'success' => false,
+                'message' => 'Équipement introuvable.',
+                'data' => null
+            ], 404);
+            return;
+        }
+
+        $equipement = $this->equipement->trouver($id);
+        if ($equipement === false) {
+            Flight::json([
+                'code' => 404,
+                'success' => false,
+                'message' => 'Équipement introuvable.',
+                'data' => null
+            ], 404);
+            return;
+        }
+
+        Flight::json([
+            'code' => 200,
+            'success' => true,
+            'message' => 'Détail de l\'équipement récupéré avec succès.',
+            'data' => $equipement
+        ], 200);
+    }
 }

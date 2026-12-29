@@ -8,7 +8,7 @@
 | **Durée réelle** | |
 | **Dépôt public** | https://github.com/louminiha/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-05/journal-seance-05.md` |
-| **Dernier commit** |`Remove Controller and Request classes, update error handling in helpers to use Flight framework` |
+| **Dernier commit** |`Add API endpoints for equipment listing and detail retrieval` |
 | **Système et version de Composer et PHP** | `Windows 11 - PHP 8.2.12 - Composer version 2.9.2`  |
 
 ---

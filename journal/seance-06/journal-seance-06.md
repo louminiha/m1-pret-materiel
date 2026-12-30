@@ -6,9 +6,9 @@
 | **Nom et prénom** | RAZANAKOTO Miharisoa Hasimanitriniaina |
 | **Date** | 30/12/2026 |
 | **Durée réelle** | |
-| **Dépôt public** |  |
+| **Dépôt public** | https://github.com/louminiha/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-06/journal-seance-06.md` |
-| **Dernier commit** | `init seance 06` |
+| **Dernier commit** | `Add Docker setup with Apache, entrypoint script, and .dockerignore; update init.php for autoload path` |
 | **Système et version de Docker** |`Windows 11 - Docker version 28.3.3`  |
 
 ---
@@ -19,11 +19,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Lancer et arrêter un conteneur | ☐ | ☐ | ☐ | ☐ |
-| Lire un `Dockerfile` | ☐ | ☐ | ☐ | ☐ |
-| Écrire un fichier Docker Compose | ☐ | ☐ | ☐ | ☐ |
-| Utiliser un volume pour conserver des données | ☐ | ☐ | ☐ | ☐ |
-| Configurer une application par variables d'environnement | ☐ | ☐ | ☐ | ☐ |
+| Lancer et arrêter un conteneur | ☐ | ☐ | ☒ | ☐ |
+| Lire un `Dockerfile` | ☐ | ☒ | ☐ | ☐ |
+| Écrire un fichier Docker Compose | ☐ | ☒ | ☐ | ☐ |
+| Utiliser un volume pour conserver des données | ☐ | ☒ | ☐ | ☐ |
+| Configurer une application par variables d'environnement | ☐ | ☐ | ☒ | ☐ |
 
 Notez le résultat de `docker --version` et de `docker run hello-world`, ou le message d'erreur exact en cas d'échec.
 > resultat de `docker --version` : `Docker version 28.3.3`
@@ -36,7 +36,7 @@ latest: Pulling from library/hello-world
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | | 1 | Exécution de docker run --rm hello-world pour vérifier le bon fonctionnement de Docker, puis téléchargement et exécution de l'image php:8.3-cli avec les commandes php -v et php -m afin de vérifier la version de PHP et les extensions disponibles. Consultation des images avec docker images et des conteneurs avec docker ps -a. Installation des dépendances avec Composer via Docker, puis exécution des tests des modèles avec php tests/modeles.php | Erreur docker: invalid reference format lors de l'utilisation de $(pwd) dans les commandes Docker sous PowerShell | Remplacement de $(pwd) par ${PWD} pour adapter la syntaxe au terminal PowerShell. Compréhension de la différence entre la suppression du conteneur avec --rm et la conservation de l'image Docker téléchargée |
-| | 2 | | | |
+| | 2 | Création des fichiers docker/apache.conf et docker/entrypoint.sh, puis complétion du Dockerfile en définissant l'image de base PHP 8.3 avec Apache, le répertoire racine d'Apache, l'installation des dépendances système et la copie de Composer. Installation des dépendances PHP avec Composer, copie du code source, génération de l'autoloader optimisé et préparation du dossier data avec les permissions appropriées. Création du fichier .dockerignore pour exclure les fichiers et dossiers inutiles de l'image. Construction de l'image avec docker build -t pret-materiel ., puis lancement du conteneur avec docker run --rm -p 8080:80 pret-materiel et vérification de l'application sur http://localhost:8080 | | |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -96,7 +96,8 @@ Une fois la commande exécutée, le conteneur est automatiquement supprimé grâ
 
 **Partie 2 : pourquoi copier `composer.json` et `composer.lock` avant le reste du code ? Que se passe-t-il à la deuxième construction sans modification ? Pourquoi Apache sert-il `public/` et pas la racine du projet ?**
 
-> Réponse :
+> Réponse : On copie composer.json et composer.lock avant le reste du code afin d'optimiser la mise en cache des couches Docker. Ainsi, les dépendances sont installées indépendamment du code source. Lors de la deuxième construction, si ces deux fichiers n'ont pas été modifiés, Docker réutilise la couche contenant les dépendances sans relancer leur installation, ce qui permet de gagner du temps.
+> Apache sert le dossier public/ plutôt que la racine du projet pour des raisons de sécurité. Ce dossier contient les fichiers accessibles depuis le navigateur, notamment le point d'entrée index.php. Les autres fichiers du projet, comme les configurations, les dépendances et les fichiers internes, ne sont donc pas directement accessibles aux visiteurs
 
 **Partie 3 : pourquoi la configuration vient-elle de l'environnement plutôt que du code ? Quelle différence entre `docker compose down` et `docker compose down -v` ?**
 

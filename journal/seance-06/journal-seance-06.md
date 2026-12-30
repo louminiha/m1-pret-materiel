@@ -8,7 +8,7 @@
 | **Durée réelle** | 2h45 |
 | **Dépôt public** | https://github.com/louminiha/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-06/journal-seance-06.md` |
-| **Dernier commit** | `Refactor Docker setup: optimize multi-stage build, update entrypoint script, and correct port mapping in docker-compose` |
+| **Dernier commit** | `Fix typos and improve clarity in session 6 journal: correct active container description and enhance volume storage explanation` |
 | **Système et version de Docker** |`Windows 11 - Docker version 28.3.3`  |
 
 ---
@@ -83,7 +83,7 @@ Une fois la commande exécutée, le conteneur est automatiquement supprimé grâ
 
 **5 :** `docker ps -a`
 
-> cela va afficher les conteneurs acifs notamment avec les proprietes : CONTAINER ID   IMAGE                                        COMMAND                  CREATED          STATUS  
+> cela va afficher les conteneurs actifs notamment avec les proprietes : CONTAINER ID   IMAGE                                        COMMAND                  CREATED          STATUS  
 
 
 ### Questions posées par le TP
@@ -106,7 +106,7 @@ Une fois la commande exécutée, le conteneur est automatiquement supprimé grâ
 
 **Partie 4 : où Docker stocke-t-il le volume sur votre machine (`docker volume inspect`) ? Quelles données de votre application méritent-elles un volume ?**
 
-> Réponse : Docker stocke le volume nommé donnees dans son espace de stockage interne. La commande `docker volume inspect donnees` permet de consulter ses informations, notamment son emplacement physique sur la machine grâce au champ Mountpoint. Sous Windows avec Docker Desktop, cet emplacement se trouve généralement dans l'environnement Linux géré par Docker et n'est pas directement accessible comme un dossier Windows classique.
+> Réponse : Docker stocke le volume nommé donnees dans son espace de stockage interne. La commande `docker volume inspect donnees` permet de consulter ses informations, notamment son emplacement physique sur la machine grâce au champ Mountpoint : `seance-06_donnees` . Sous Windows avec Docker Desktop, cet emplacement se trouve généralement dans l'environnement Linux géré par Docker et n'est pas directement accessible comme un dossier Windows classique.
 > Les données qui méritent d'être conservées dans un volume sont principalement la base de données SQLite (pret.sqlite), car elle contient les informations importantes de l'application, notamment les équipements et les prêts enregistrés. Un volume permet de conserver ces données même lorsque le conteneur est supprimé ou recréé.
 
 **Partie 5 : que se passerait-il à chaque modification de code si `COPY composer...` et `RUN composer install` venaient après `COPY . .` ?**
@@ -120,8 +120,8 @@ Une fois la commande exécutée, le conteneur est automatiquement supprimé grâ
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
 | `docker compose up --build` : application accessible sur `http://localhost:8080` | l'appli est bien accessible sur ce port | ouii |
-| Logs du premier démarrage : création de la base | `Première exécution : création de la base`, suivi des messages de création de la base SQLite par init.php | |
-| Logs d'un second démarrage : pas de recréation | Aucun message, l'application démarre directement, car le fichier de base de données existe déjà.| |
+| Logs du premier démarrage : création de la base | `Première exécution : création de la base`, suivi des messages de création de la base SQLite par init.php | oui |
+| Logs d'un second démarrage : pas de recréation | Aucun message, l'application démarre directement, car le fichier de base de données existe déjà | oui |
 | Prêt créé, puis `docker compose down` et `docker compose up` : prêt présent ? | le pret est toujours là | oui, vu que l'on a pas decidé de supprimer le volume |
 | `docker compose down -v` puis `docker compose up` : état de la base | le pret n'est plus là | oui, vu qu'on a supprimé le volu,e|
 | Application lancée sans Docker (`php -S localhost:8000 -t public`) | cela affiche l'appli lancé en local | oui, vu que les ports ne se chevauchent pas |
@@ -132,9 +132,8 @@ Une fois la commande exécutée, le conteneur est automatiquement supprimé grâ
 ## 4. Expériences A et B (parties 4 et 5)
 
 - **Expérience A : résultat avec volume, avec `down -v`, sans volume** :  avec volume, le pret reste present, avec `down -v`, non
-- **Expérience B : durée de la 2e construction sans modification** : duree de la premiere 6 secondes (835 ms), la deuxieme 2 secondes (428)
-- **Expérience B : couches recalculées après modification d'une vue, puis de `composer.json`** : apres modification d'une vue : Docker réutilise les couches précédentes, notamment celle de composer install. Il recalcule les couches à partir de la copie du code (COPY . .) et les instructions suivantes 
-- **Expérience B : taille de l'image et couche la plus lourde** : après modification de composer.json : Docker recalcule la couche de copie de composer.json et composer.lock, puis celle de composer install et les couches suivantes
+- **Expérience B : durée de la 2e construction sans modification** : duree de la premiere 6 secondes (835 ms), la deuxieme 2 secondes (428 ms)
+- **Expérience B : couches recalculées après modification d'une vue, puis de `composer.json`** : apres modification d'une vue : Docker réutilise les couches précédentes, notamment celle de composer install. Il recalcule les couches à partir de la copie du code (COPY . .) et les instructions suivantes, après modification de composer.json : Docker recalcule la couche de copie de composer.json et composer.lock, puis celle de composer install et les couches suivantes
 - **Expérience B : taille de l'image et couche la plus lourde** : La taille de l'image `pret-materiel` est de 775MB (d'après `docker images`). La couche la plus lourde correspond à   l'installation des dépendances système de l'image PHP/Apache de base : `RUN /bin/sh -c set -eux;  apt-get update;  a…` , avec une taille de 365MB (d'après `docker history`). 
 ---
 
@@ -164,7 +163,6 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
 | `SQLSTATE[HY000] [14] unable to open database file` (`app/Core/Database.php:13`) | `DB_FILE` était un chemin relatif (`data/pret.sqlite`), résolu depuis le répertoire courant `public/` lors de la requête Apache. | Définir dans `docker-compose.yml` le chemin absolu du conteneur : `/var/www/html/data/pret.sqlite`. | Utiliser un chemin absolu dans la configuration Docker et vérifier que le dossier de destination existe et est accessible par le processus PHP. |
-| | | | |
 
 ---
 
@@ -172,7 +170,7 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 - **Défi choisi** (A, B, C ou D) : A et C.
 - **Démarche suivie** : Le Dockerfile utilise un premier stage `build` qui installe Git et Composer, installe les dépendances PHP et génère l'autoloader. Le stage final repart de `php:8.3-apache` et ne copie que les fichiers nécessaires à l'exécution (`app/`, `config/`, `public/`, `vendor/`, `init.php` et `schema.sql`). L'application tourne ensuite avec l'utilisateur `www-data` ; Apache écoute sur le port non privilégié 8080, le port publié reste `8080:8080`, et l'entrypoint initialise directement la base avec cet utilisateur.
-- **Résultat** (captures dans `journal/seance-06/captures/`) : Implémentation réalisée dans le Dockerfile, Compose et l'entrypoint. La reconstruction et la vérification dans un conteneur restent à effectuer.
+- **Résultat** (captures dans `journal/seance-06/captures/`) : 
 - **Limites constatées** : L'utilisateur non privilégié ne peut pas écouter sur un port inférieur à 1024, d'où le port 8080 dans le conteneur. Le dossier de la base, le répertoire temporaire, les journaux et les répertoires PID/verrou doivent être accessibles en écriture à `www-data`. Composer et Git ne sont disponibles que dans le stage de construction.
 
 ---

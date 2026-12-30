@@ -20,7 +20,6 @@ class EquipementController
     public function liste(): void
     {
         $recherche = trim((string) (Flight::request()->query->q ?? ''));
-
         $equipements = $this->equipement->tous($recherche);
 
         \afficher('liste', [

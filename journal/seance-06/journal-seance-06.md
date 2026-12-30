@@ -8,7 +8,7 @@
 | **Durée réelle** | |
 | **Dépôt public** | https://github.com/louminiha/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-06/journal-seance-06.md` |
-| **Dernier commit** | `Add Docker setup with Apache, entrypoint script, and .dockerignore; update init.php for autoload path` |
+| **Dernier commit** | `Update Docker configuration and fix environment variable handling in config` |
 | **Système et version de Docker** |`Windows 11 - Docker version 28.3.3`  |
 
 ---
@@ -37,7 +37,7 @@ latest: Pulling from library/hello-world
 |---|---|---|---|---|
 | | 1 | Exécution de docker run --rm hello-world pour vérifier le bon fonctionnement de Docker, puis téléchargement et exécution de l'image php:8.3-cli avec les commandes php -v et php -m afin de vérifier la version de PHP et les extensions disponibles. Consultation des images avec docker images et des conteneurs avec docker ps -a. Installation des dépendances avec Composer via Docker, puis exécution des tests des modèles avec php tests/modeles.php | Erreur docker: invalid reference format lors de l'utilisation de $(pwd) dans les commandes Docker sous PowerShell | Remplacement de $(pwd) par ${PWD} pour adapter la syntaxe au terminal PowerShell. Compréhension de la différence entre la suppression du conteneur avec --rm et la conservation de l'image Docker téléchargée |
 | | 2 | Création des fichiers docker/apache.conf et docker/entrypoint.sh, puis complétion du Dockerfile en définissant l'image de base PHP 8.3 avec Apache, le répertoire racine d'Apache, l'installation des dépendances système et la copie de Composer. Installation des dépendances PHP avec Composer, copie du code source, génération de l'autoloader optimisé et préparation du dossier data avec les permissions appropriées. Création du fichier .dockerignore pour exclure les fichiers et dossiers inutiles de l'image. Construction de l'image avec docker build -t pret-materiel ., puis lancement du conteneur avec docker run --rm -p 8080:80 pret-materiel et vérification de l'application sur http://localhost:8080 | | |
-| | 3 | | | |
+| | 3 | 	Création du fichier docker-compose.yml avec un service web construit à partir du Dockerfile, publication du port 8080 vers le port 80 et définition de la variable d'environnement DB_FILE. Déclaration d'un volume Docker nommé donnees pour assurer la persistance de la base de données. Modification de config/config.php pour récupérer le chemin de la base avec getenv('DB_FILE'), tout en conservant le chemin par défaut utilisé à la séance 5 pour permettre l'exécution sans Docker. Démarrage de l'application avec docker compose up --build, création d'un prêt, puis arrêt et redémarrage avec docker compose down et docker compose up afin de vérifier la persistance des données. Consultation des logs avec docker compose logs web pour vérifier que la base est initialisée uniquement au premier démarrage | par rapport au chemin DB_FILE, y avait eu une mini-incomprehension | efa resolu |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -101,11 +101,13 @@ Une fois la commande exécutée, le conteneur est automatiquement supprimé grâ
 
 **Partie 3 : pourquoi la configuration vient-elle de l'environnement plutôt que du code ? Quelle différence entre `docker compose down` et `docker compose down -v` ?**
 
-> Réponse :
+> Réponse : La configuration vient de l'environnement afin de séparer le code de la configuration. Cela permet d'utiliser la même application dans différents environnements sans modifier le code source. Par exemple, le chemin de la base de données peut être défini avec DB_FILE selon l'environnement.
+> La commande docker compose down arrête et supprime les conteneurs ainsi que le réseau créé par Docker Compose, mais conserve les volumes nommés et donc les données de la base. En revanche, docker compose down -v supprime également les volumes nommés, ce qui entraîne la suppression des données qu'ils contiennent
 
 **Partie 4 : où Docker stocke-t-il le volume sur votre machine (`docker volume inspect`) ? Quelles données de votre application méritent-elles un volume ?**
 
-> Réponse :
+> Réponse : Docker stocke le volume nommé donnees dans son espace de stockage interne. La commande `docker volume inspect donnees` permet de consulter ses informations, notamment son emplacement physique sur la machine grâce au champ Mountpoint. Sous Windows avec Docker Desktop, cet emplacement se trouve généralement dans l'environnement Linux géré par Docker et n'est pas directement accessible comme un dossier Windows classique.
+> Les données qui méritent d'être conservées dans un volume sont principalement la base de données SQLite (pret.sqlite), car elle contient les informations importantes de l'application, notamment les équipements et les prêts enregistrés. Un volume permet de conserver ces données même lorsque le conteneur est supprimé ou recréé.
 
 **Partie 5 : que se passerait-il à chaque modification de code si `COPY composer...` et `RUN composer install` venaient après `COPY . .` ?**
 
@@ -120,10 +122,10 @@ Une fois la commande exécutée, le conteneur est automatiquement supprimé grâ
 | `docker compose up --build` : application accessible sur `http://localhost:8080` | | |
 | Logs du premier démarrage : création de la base | | |
 | Logs d'un second démarrage : pas de recréation | | |
-| Prêt créé, puis `docker compose down` et `docker compose up` : prêt présent ? | | |
-| `docker compose down -v` puis `docker compose up` : état de la base | | |
-| Application lancée sans Docker (`php -S localhost:8000 -t public`) | | |
-| `php tests/modeles.php` sur la machine hôte | | |
+| Prêt créé, puis `docker compose down` et `docker compose up` : prêt présent ? | le pret est toujours là | oui, vu que l'on a pas decidé de supprimer le volume |
+| `docker compose down -v` puis `docker compose up` : état de la base | le pret n'est plus là | oui, vu qu'on a supprimé le volu,e|
+| Application lancée sans Docker (`php -S localhost:8000 -t public`) | cela affiche l'appli lancé en local | oui, vu que les ports ne se chevauchent pas |
+| `php tests/modeles.php` sur la machine hôte | Tous les tests sont réussis  | ouii |
 
 ---
 
@@ -140,15 +142,15 @@ Une fois la commande exécutée, le conteneur est automatiquement supprimé grâ
 
 Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » et passez à la section suivante.
 
-### Échange n° 1
+  ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+  - **Partie / niveau** : Partie 3 —  Docker Compose et configuration 
+  - **Essai seul avant le prompt (durée, résultat)** : J'ai ouvert `http://localhost:8080/equipements` avec Docker et obtenu une erreur 500. Durée non chronométrée.
+  - **Prompt envoyé** : « Quand je lance le chemin sur http://localhost:8080/equipements avec Docker, ça affiche erreur 500. »
+  - **Réponse retenue (résumé)** : `DB_FILE` était défini comme chemin relatif (`data/pret.sqlite`). Lors de la requête Apache, ce chemin pouvait être résolu depuis `public/`, où le fichier de base n'existe pas. J'ai remplacé sa valeur dans `docker-compose.yml` par le chemin absolu `/var/www/html/data/pret.sqlite`.
+  - **Réponse rejetée ou modifiée, avec la raison** : Aucune autre solution n'a été retenue. Le correctif a été limité au chemin de la base défini pour Docker, sans modifier le comportement hors Docker.
+  - **Vérification effectuée (documentation, test, relecture du code)** : Les logs Docker confirmaient le 500 sur `/equipements`. En reproduisant l'exécution depuis `public/`, j'ai obtenu `SQLSTATE[HY000] [14] unable to open database file`, ce qui confirme le problème de chemin relatif. La reconstruction et le test HTTP après correction restent à faire : l'autorisation de lancer la commande Docker a été refusée.
+  - **Apprentissage (une phrase, avec vos mots)** : Un chemin relatif vers la base dépend du répertoire courant du processus ; dans Docker, un chemin absolu évite cette ambiguïté.
 
 ### Échange n° 2
 

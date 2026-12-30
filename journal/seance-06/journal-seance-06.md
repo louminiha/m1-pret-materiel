@@ -5,10 +5,10 @@
 | **Numéro ETU** | ETU003224 |
 | **Nom et prénom** | RAZANAKOTO Miharisoa Hasimanitriniaina |
 | **Date** | 30/12/2026 |
-| **Durée réelle** | |
+| **Durée réelle** | 2h45 |
 | **Dépôt public** | https://github.com/louminiha/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-06/journal-seance-06.md` |
-| **Dernier commit** | `Update journal for session 6: document Docker persistence experiments and build performance metrics` |
+| **Dernier commit** | `Refactor Docker setup: optimize multi-stage build, update entrypoint script, and correct port mapping in docker-compose` |
 | **Système et version de Docker** |`Windows 11 - Docker version 28.3.3`  |
 
 ---
@@ -35,12 +35,12 @@ latest: Pulling from library/hello-world
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | Exécution de docker run --rm hello-world pour vérifier le bon fonctionnement de Docker, puis téléchargement et exécution de l'image php:8.3-cli avec les commandes php -v et php -m afin de vérifier la version de PHP et les extensions disponibles. Consultation des images avec docker images et des conteneurs avec docker ps -a. Installation des dépendances avec Composer via Docker, puis exécution des tests des modèles avec php tests/modeles.php | Erreur docker: invalid reference format lors de l'utilisation de $(pwd) dans les commandes Docker sous PowerShell | Remplacement de $(pwd) par ${PWD} pour adapter la syntaxe au terminal PowerShell. Compréhension de la différence entre la suppression du conteneur avec --rm et la conservation de l'image Docker téléchargée |
-| | 2 | Création des fichiers docker/apache.conf et docker/entrypoint.sh, puis complétion du Dockerfile en définissant l'image de base PHP 8.3 avec Apache, le répertoire racine d'Apache, l'installation des dépendances système et la copie de Composer. Installation des dépendances PHP avec Composer, copie du code source, génération de l'autoloader optimisé et préparation du dossier data avec les permissions appropriées. Création du fichier .dockerignore pour exclure les fichiers et dossiers inutiles de l'image. Construction de l'image avec docker build -t pret-materiel ., puis lancement du conteneur avec docker run --rm -p 8080:80 pret-materiel et vérification de l'application sur http://localhost:8080 | | |
-| | 3 | 	Création du fichier docker-compose.yml avec un service web construit à partir du Dockerfile, publication du port 8080 vers le port 80 et définition de la variable d'environnement DB_FILE. Déclaration d'un volume Docker nommé donnees pour assurer la persistance de la base de données. Modification de config/config.php pour récupérer le chemin de la base avec getenv('DB_FILE'), tout en conservant le chemin par défaut utilisé à la séance 5 pour permettre l'exécution sans Docker. Démarrage de l'application avec docker compose up --build, création d'un prêt, puis arrêt et redémarrage avec docker compose down et docker compose up afin de vérifier la persistance des données. Consultation des logs avec docker compose logs web pour vérifier que la base est initialisée uniquement au premier démarrage | par rapport au chemin DB_FILE, y avait eu une mini-incomprehension | efa resolu |
-| | 4 | Réalisation de l'expérience de persistance avec le volume nommé : après `docker compose down` puis le redémarrage, le prêt est toujours présent. Après `docker compose down -v` puis le redémarrage, le prêt n'est plus présent. L'emplacement du volume avec `docker volume inspect` et le test sans volume ne sont pas renseignés. |  |  |
-| | 5 | Mesure du cache de construction : durée notée de environ 6 s pour la première construction et de environ 2 s pour la deuxième sans modification. Après modification d'une vue, les couches précédant `COPY . .`, dont l'installation de Composer, sont réutilisées ; les couches de copie du code et suivantes sont recalculées. Après modification de `composer.json`, la copie des fichiers Composer, `composer install` et les couches suivantes sont recalculées. `docker images` indique une image de 775 MB ; `docker history` indique une couche de 365 MB pour l'installation système. | | |
-| | 6 | | | |
+| 19 h 30 | 1 | Exécution de docker run --rm hello-world pour vérifier le bon fonctionnement de Docker, puis téléchargement et exécution de l'image php:8.3-cli avec les commandes php -v et php -m afin de vérifier la version de PHP et les extensions disponibles. Consultation des images avec docker images et des conteneurs avec docker ps -a. Installation des dépendances avec Composer via Docker, puis exécution des tests des modèles avec php tests/modeles.php | Erreur docker: invalid reference format lors de l'utilisation de $(pwd) dans les commandes Docker sous PowerShell | Remplacement de $(pwd) par ${PWD} pour adapter la syntaxe au terminal PowerShell. Compréhension de la différence entre la suppression du conteneur avec --rm et la conservation de l'image Docker téléchargée |
+| 19 h 50 | 2 | Création des fichiers docker/apache.conf et docker/entrypoint.sh, puis complétion du Dockerfile en définissant l'image de base PHP 8.3 avec Apache, le répertoire racine d'Apache, l'installation des dépendances système et la copie de Composer. Installation des dépendances PHP avec Composer, copie du code source, génération de l'autoloader optimisé et préparation du dossier data avec les permissions appropriées. Création du fichier .dockerignore pour exclure les fichiers et dossiers inutiles de l'image. Construction de l'image avec docker build -t pret-materiel ., puis lancement du conteneur avec docker run --rm -p 8080:80 pret-materiel et vérification de l'application sur http://localhost:8080 | | |
+| 20 h 15 | 3 | Création du fichier docker-compose.yml avec un service web construit à partir du Dockerfile, publication du port 8080 vers le port 80 et définition de la variable d'environnement DB_FILE. Déclaration d'un volume Docker nommé donnees pour assurer la persistance de la base de données. Modification de config/config.php pour récupérer le chemin de la base avec getenv('DB_FILE'), tout en conservant le chemin par défaut utilisé à la séance 5 pour permettre l'exécution sans Docker. Démarrage de l'application avec docker compose up --build, création d'un prêt, puis arrêt et redémarrage avec docker compose down et docker compose up afin de vérifier la persistance des données. Consultation des logs avec docker compose logs web pour vérifier que la base est initialisée uniquement au premier démarrage | par rapport au chemin DB_FILE, y avait eu une mini-incomprehension | efa resolu |
+| 20 h 55 | 4 | Réalisation de l'expérience de persistance avec le volume nommé : après `docker compose down` puis le redémarrage, le prêt est toujours présent. Après `docker compose down -v` puis le redémarrage, le prêt n'est plus présent |  |  |
+| 21 h 15 | 5 | Mesure du cache de construction : durée notée de environ 6 s pour la première construction et de environ 2 s pour la deuxième sans modification. Après modification d'une vue, les couches précédant `COPY . .`, dont l'installation de Composer, sont réutilisées ; les couches de copie du code et suivantes sont recalculées. Après modification de `composer.json`, la copie des fichiers Composer, `composer install` et les couches suivantes sont recalculées. `docker images` indique une image de 775 MB ; `docker history` indique une couche de 365 MB pour l'installation système. | | |
+| 21 h 30 | 6 | Réalisation des défis A et C : séparation de la construction et de l'image finale en deux stages, puis configuration de l'application et d'Apache pour s'exécuter sous `www-data`. | |  |
 
 ### Résultats et interprétations – Partie 1
 
@@ -120,8 +120,8 @@ Une fois la commande exécutée, le conteneur est automatiquement supprimé grâ
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
 | `docker compose up --build` : application accessible sur `http://localhost:8080` | l'appli est bien accessible sur ce port | ouii |
-| Logs du premier démarrage : création de la base | | |
-| Logs d'un second démarrage : pas de recréation | | |
+| Logs du premier démarrage : création de la base | `Première exécution : création de la base`, suivi des messages de création de la base SQLite par init.php | |
+| Logs d'un second démarrage : pas de recréation | Aucun message, l'application démarre directement, car le fichier de base de données existe déjà.| |
 | Prêt créé, puis `docker compose down` et `docker compose up` : prêt présent ? | le pret est toujours là | oui, vu que l'on a pas decidé de supprimer le volume |
 | `docker compose down -v` puis `docker compose up` : état de la base | le pret n'est plus là | oui, vu qu'on a supprimé le volu,e|
 | Application lancée sans Docker (`php -S localhost:8000 -t public`) | cela affiche l'appli lancé en local | oui, vu que les ports ne se chevauchent pas |
@@ -152,15 +152,6 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
   - **Vérification effectuée (documentation, test, relecture du code)** : Les logs Docker confirmaient le 500 sur `/equipements`. En reproduisant l'exécution depuis `public/`, j'ai obtenu `SQLSTATE[HY000] [14] unable to open database file`, ce qui confirme le problème de chemin relatif. La reconstruction et le test HTTP après correction restent à faire : l'autorisation de lancer la commande Docker a été refusée.
   - **Apprentissage (une phrase, avec vos mots)** : Un chemin relatif vers la base dépend du répertoire courant du processus ; dans Docker, un chemin absolu évite cette ambiguïté.
 
-### Échange n° 2
-
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
@@ -179,10 +170,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-06/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : A et C.
+- **Démarche suivie** : Le Dockerfile utilise un premier stage `build` qui installe Git et Composer, installe les dépendances PHP et génère l'autoloader. Le stage final repart de `php:8.3-apache` et ne copie que les fichiers nécessaires à l'exécution (`app/`, `config/`, `public/`, `vendor/`, `init.php` et `schema.sql`). L'application tourne ensuite avec l'utilisateur `www-data` ; Apache écoute sur le port non privilégié 8080, le port publié reste `8080:8080`, et l'entrypoint initialise directement la base avec cet utilisateur.
+- **Résultat** (captures dans `journal/seance-06/captures/`) : Implémentation réalisée dans le Dockerfile, Compose et l'entrypoint. La reconstruction et la vérification dans un conteneur restent à effectuer.
+- **Limites constatées** : L'utilisateur non privilégié ne peut pas écouter sur un port inférieur à 1024, d'où le port 8080 dans le conteneur. Le dossier de la base, le répertoire temporaire, les journaux et les répertoires PID/verrou doivent être accessibles en écriture à `www-data`. Composer et Git ne sont disponibles que dans le stage de construction.
 
 ---
 
@@ -190,51 +181,52 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Différence entre une image et un conteneur**
 
-> 
+> une image c'est ce qui contient tout ce qui est nécessaire pour exécuter une application (code, dépendances, configuration). Un conteneur est une instance de cette image
 
 **2. Rôle d'un volume et exemple de donnée à y placer**
 
-> 
+> Un volume permet de conserver les données d'un conteneur même lorsque celui-ci est arrêté ou supprimé. Par exemple, on peut y stocker la base de données SQLite pour eviter de perdre les donnees recemment créée
 
 **3. Pourquoi l'ordre des instructions d'un `Dockerfile` influence-t-il la durée de construction ?**
 
-> 
+> L'ordre des instructions influence la durée de construction parce que Docker utilise un système de cache pour réutiliser les couches déjà construites. Si une instruction est modifiée, les couches suivantes doivent être reconstruites. En plaçant les instructions qui changent rarement, comme l'installation des dépendances, avant la copie du code source, on évite de refaire inutilement certaines étapes et on réduit le temps de construction
 
 **4. Pourquoi lire la configuration dans les variables d'environnement ?**
 
-> 
+> Lire la configuration dans les variables d'environnement permet de séparer le code de la configuration. Ainsi, on peut utiliser la même application dans différents environnements en changeant simplement les variables (comme le chemin de la base de données), sans avoir à modifier le code source
 
 **5. À quoi sert un fichier `.dockerignore` ?**
 
-> 
+> Le fichier .dockerignore sert à exclure certains fichiers et dossiers du contexte de construction Docker
 
 **6. Un avantage et une limite de Docker pour un projet d'étudiant**
 
-> 
+> l'avantage c'est que Docker permet de disposer d'un environnement de développement identique sur différentes machines, ce qui facilite l'installation et le partage du projet sans avoir à configurer manuellement toutes les dépendances, l'inconvenient c'est que ce dernier demande un temps d'apprentissage et une configuration supplémentaire, notamment pour gérer les ports, les volumes et les permissions
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : La différence entre une image et un conteneur, ainsi que le rôle des volumes pour conserver les données même après la suppression d'un conteneur
+- **Une notion encore floue** : Le fonctionnement des permissions Linux dans Docker, notamment la différence entre l'utilisateur root et www-data et leur influence sur les ports et les fichiers.
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : `exec "$@"` dans `docker/entrypoint.sh`. Je comprends qu'elle permet de lancer la commande principale du conteneur, mais je ne maîtrise pas encore précisément son fonctionnement.
+- **Part du travail assistée par l'IA** (estimation en %) : 25
 - **Trois différences imaginées entre SQLite et un serveur de base de données (pour la séance 7)** :
-  1.
-  2.
-  3.
-- **Question à poser en début de séance 7** :
+  1. SQLite stocke les données dans un fichier, tandis qu'un serveur de base de données utilise généralement un service dédié.
+  2. SQLite ne nécessite pas de serveur à installer et à démarrer, contrairement à un SGBD serveur.
+  3. Un serveur de base de données semble mieux adapté à la gestion de plusieurs utilisateurs et de nombreuses connexions simultanées.
+
+- **Question à poser en début de séance 7** : Dans quels cas est-il préférable de passer de SQLite à un SGBD serveur comme MySQL ou PostgreSQL ?
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Lancer et arrêter un conteneur | ☐ | ☐ | ☐ | ☐ |
-| Lire un `Dockerfile` | ☐ | ☐ | ☐ | ☐ |
-| Écrire un fichier Docker Compose | ☐ | ☐ | ☐ | ☐ |
-| Utiliser un volume pour conserver des données | ☐ | ☐ | ☐ | ☐ |
-| Configurer une application par variables d'environnement | ☐ | ☐ | ☐ | ☐ |
+| Lancer et arrêter un conteneur | ☐ | ☐ | ☐ | ☒ |
+| Lire un `Dockerfile` | ☐ | ☐ | ☒ | ☐ |
+| Écrire un fichier Docker Compose | ☐ | ☐ | ☒ | ☐ |
+| Utiliser un volume pour conserver des données | ☐ | ☐ | ☒ | ☐ |
+| Configurer une application par variables d'environnement | ☐ | ☐ | ☒ | ☐ |
 
 ---
 

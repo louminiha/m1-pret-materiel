@@ -8,7 +8,7 @@
 | **Durée réelle** | |
 | **Dépôt public** | https://github.com/louminiha/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-06/journal-seance-06.md` |
-| **Dernier commit** | `Update Docker configuration and fix environment variable handling in config` |
+| **Dernier commit** | `Update journal for session 6: document Docker persistence experiments and build performance metrics` |
 | **Système et version de Docker** |`Windows 11 - Docker version 28.3.3`  |
 
 ---
@@ -38,8 +38,8 @@ latest: Pulling from library/hello-world
 | | 1 | Exécution de docker run --rm hello-world pour vérifier le bon fonctionnement de Docker, puis téléchargement et exécution de l'image php:8.3-cli avec les commandes php -v et php -m afin de vérifier la version de PHP et les extensions disponibles. Consultation des images avec docker images et des conteneurs avec docker ps -a. Installation des dépendances avec Composer via Docker, puis exécution des tests des modèles avec php tests/modeles.php | Erreur docker: invalid reference format lors de l'utilisation de $(pwd) dans les commandes Docker sous PowerShell | Remplacement de $(pwd) par ${PWD} pour adapter la syntaxe au terminal PowerShell. Compréhension de la différence entre la suppression du conteneur avec --rm et la conservation de l'image Docker téléchargée |
 | | 2 | Création des fichiers docker/apache.conf et docker/entrypoint.sh, puis complétion du Dockerfile en définissant l'image de base PHP 8.3 avec Apache, le répertoire racine d'Apache, l'installation des dépendances système et la copie de Composer. Installation des dépendances PHP avec Composer, copie du code source, génération de l'autoloader optimisé et préparation du dossier data avec les permissions appropriées. Création du fichier .dockerignore pour exclure les fichiers et dossiers inutiles de l'image. Construction de l'image avec docker build -t pret-materiel ., puis lancement du conteneur avec docker run --rm -p 8080:80 pret-materiel et vérification de l'application sur http://localhost:8080 | | |
 | | 3 | 	Création du fichier docker-compose.yml avec un service web construit à partir du Dockerfile, publication du port 8080 vers le port 80 et définition de la variable d'environnement DB_FILE. Déclaration d'un volume Docker nommé donnees pour assurer la persistance de la base de données. Modification de config/config.php pour récupérer le chemin de la base avec getenv('DB_FILE'), tout en conservant le chemin par défaut utilisé à la séance 5 pour permettre l'exécution sans Docker. Démarrage de l'application avec docker compose up --build, création d'un prêt, puis arrêt et redémarrage avec docker compose down et docker compose up afin de vérifier la persistance des données. Consultation des logs avec docker compose logs web pour vérifier que la base est initialisée uniquement au premier démarrage | par rapport au chemin DB_FILE, y avait eu une mini-incomprehension | efa resolu |
-| | 4 | | | |
-| | 5 | | | |
+| | 4 | Réalisation de l'expérience de persistance avec le volume nommé : après `docker compose down` puis le redémarrage, le prêt est toujours présent. Après `docker compose down -v` puis le redémarrage, le prêt n'est plus présent. L'emplacement du volume avec `docker volume inspect` et le test sans volume ne sont pas renseignés. |  |  |
+| | 5 | Mesure du cache de construction : durée notée de environ 6 s pour la première construction et de environ 2 s pour la deuxième sans modification. Après modification d'une vue, les couches précédant `COPY . .`, dont l'installation de Composer, sont réutilisées ; les couches de copie du code et suivantes sont recalculées. Après modification de `composer.json`, la copie des fichiers Composer, `composer install` et les couches suivantes sont recalculées. `docker images` indique une image de 775 MB ; `docker history` indique une couche de 365 MB pour l'installation système. | | |
 | | 6 | | | |
 
 ### Résultats et interprétations – Partie 1
@@ -111,7 +111,7 @@ Une fois la commande exécutée, le conteneur est automatiquement supprimé grâ
 
 **Partie 5 : que se passerait-il à chaque modification de code si `COPY composer...` et `RUN composer install` venaient après `COPY . .` ?**
 
-> Réponse :
+> Réponse : Si COPY composer.json composer.lock et RUN composer install étaient placés après COPY . ., chaque modification du code source invaliderait la couche COPY . . et entraînerait la réexécution de composer install, même si les fichiers de dépendances n'ont pas changé. Cela augmenterait inutilement le temps de construction de l'image. En copiant les fichiers Composer avant le reste du code, Docker peut réutiliser la couche des dépendances tant que composer.json et composer.lock restent inchangés.
 
 ---
 
@@ -119,7 +119,7 @@ Une fois la commande exécutée, le conteneur est automatiquement supprimé grâ
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `docker compose up --build` : application accessible sur `http://localhost:8080` | | |
+| `docker compose up --build` : application accessible sur `http://localhost:8080` | l'appli est bien accessible sur ce port | ouii |
 | Logs du premier démarrage : création de la base | | |
 | Logs d'un second démarrage : pas de recréation | | |
 | Prêt créé, puis `docker compose down` et `docker compose up` : prêt présent ? | le pret est toujours là | oui, vu que l'on a pas decidé de supprimer le volume |
@@ -131,11 +131,11 @@ Une fois la commande exécutée, le conteneur est automatiquement supprimé grâ
 
 ## 4. Expériences A et B (parties 4 et 5)
 
-- **Expérience A : résultat avec volume, avec `down -v`, sans volume** :
-- **Expérience B : durée de la 2e construction sans modification** :
-- **Expérience B : couches recalculées après modification d'une vue, puis de `composer.json`** :
-- **Expérience B : taille de l'image et couche la plus lourde** :
-
+- **Expérience A : résultat avec volume, avec `down -v`, sans volume** :  avec volume, le pret reste present, avec `down -v`, non
+- **Expérience B : durée de la 2e construction sans modification** : duree de la premiere 6 secondes (835 ms), la deuxieme 2 secondes (428)
+- **Expérience B : couches recalculées après modification d'une vue, puis de `composer.json`** : apres modification d'une vue : Docker réutilise les couches précédentes, notamment celle de composer install. Il recalcule les couches à partir de la copie du code (COPY . .) et les instructions suivantes 
+- **Expérience B : taille de l'image et couche la plus lourde** : après modification de composer.json : Docker recalcule la couche de copie de composer.json et composer.lock, puis celle de composer install et les couches suivantes
+- **Expérience B : taille de l'image et couche la plus lourde** : La taille de l'image `pret-materiel` est de 775MB (d'après `docker images`). La couche la plus lourde correspond à   l'installation des dépendances système de l'image PHP/Apache de base : `RUN /bin/sh -c set -eux;  apt-get update;  a…` , avec une taille de 365MB (d'après `docker history`). 
 ---
 
 ## 5. Journal IA
@@ -172,6 +172,7 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
+| `SQLSTATE[HY000] [14] unable to open database file` (`app/Core/Database.php:13`) | `DB_FILE` était un chemin relatif (`data/pret.sqlite`), résolu depuis le répertoire courant `public/` lors de la requête Apache. | Définir dans `docker-compose.yml` le chemin absolu du conteneur : `/var/www/html/data/pret.sqlite`. | Utiliser un chemin absolu dans la configuration Docker et vérifier que le dossier de destination existe et est accessible par le processus PHP. |
 | | | | |
 
 ---
